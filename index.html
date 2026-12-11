@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <title>EasyPay&Tech — Mobilité, Péage SIRAT Pay &amp; Recouvrement Scolaire au Bénin</title>
-  <meta name="title" content="EasyPay&Tech — Mobilité, Péage SIRAT Pay &amp; Recouvrement Scolaire au Bénin" />
-  <meta name="description" content="EasyPay&Tech : gestion de véhicules Ride (2 000 FCFA/mois) et offre School (20 000 FCFA/mois), rappels d'échéances et cartes SIRAT Pay à 2 500 FCFA au Bénin." />
-  <meta name="keywords" content="EasyPay&Tech, SIRAT Pay, Bénin, Cotonou, péage, pesage, TVM, visite technique, Mobile Money, scolarité, flottes transport" />
+  <title>EasyPay&amp;Tech — SIRAT Pay, Gestion Véhicule Ride &amp; Suivi Scolarité au Bénin</title>
+  <meta name="title" content="EasyPay&amp;Tech — SIRAT Pay, Gestion Véhicule Ride &amp; Suivi Scolarité au Bénin" />
+  <meta name="description" content="Opérations au Bénin : encaissement et suivi des frais de scolarité (écoles privées), gestion véhicule EasyPay&amp;Tech Ride (2 000 FCFA/mois) et cartes SIRAT Pay (2 500 FCFA, péage réel + 100 FCFA/passage, pack 20 passages à 8 000 FCFA)." />
+  <meta name="keywords" content="EasyPay&Tech, SIRAT Pay, Bénin, Cotonou, péage, pesage, TVM, visite technique, assurance, Mobile Money, frais de scolarité, écoles privées" />
   <meta name="author" content="EasyPay&Tech" />
   <meta name="theme-color" content="#2E4836" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://easypaytech.vercel.app/" />
-  <meta property="og:title" content="EasyPay&Tech — Gestion Ride &amp; School et Cartes SIRAT Pay au Bénin" />
-  <meta property="og:description" content="Fluidifiez vos corridors de transport et sécurisez les frais scolaires. Activation SIRAT Pay à 2 500 FCFA (paiement unique, livraison 14 jours ouvrables)." />
+  <meta property="og:title" content="EasyPay&amp;Tech — SIRAT Pay, Ride &amp; Scolarité au Bénin" />
+  <meta property="og:description" content="Suivi sécurisé des frais de scolarité sans transit personnel et gestion véhicule Ride avec SIRAT Pay au Bénin." />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:locale:alternate" content="en_US" />
 
@@ -35,6 +35,8 @@
       --clay: #CC5833;
       --clay-hover: #B54927;
       --clay-tint: #FBECE7;
+      --gold-warm: #E3A857;
+      --emerald: #22C55E;
       --cream: #F2F0E9;
       --cream-elevated: #FAF9F5;
       --white: #FFFFFF;
@@ -43,9 +45,6 @@
       --charcoal-muted: #687069;
       --border: rgba(24, 26, 24, 0.11);
       --border-moss: rgba(46, 72, 54, 0.22);
-
-      --wa-bg: #2E4836;
-      --wa-accent: #CC5833;
 
       --radius-xs: 8px;
       --radius-sm: 12px;
@@ -75,9 +74,13 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--cream);
       color: var(--charcoal);
-      line-height: 1.62;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     h1, h2, h3, h4 {
@@ -104,7 +107,7 @@
       cursor: pointer;
     }
 
-    a:focus-visible, button:focus-visible {
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 3px solid var(--clay);
       outline-offset: 2px;
       border-radius: var(--radius-xs);
@@ -117,17 +120,17 @@
       padding: 0 20px;
     }
 
-    /* Subtle organic grain overlay for tactile depth */
+    /* Subtle organic grain overlay */
     .noise-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.028;
+      opacity: 0.024;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ============ TOP REGULATORY / PILOT STRIP ============ */
+    /* ============ TOP CORRIDOR / PILOT STRIP ============ */
     .corridor-strip {
       background: var(--moss-night);
       color: var(--cream);
@@ -148,36 +151,37 @@
       box-shadow: 0 0 0 3px rgba(204, 88, 51, 0.25);
     }
 
-    /* ============ HEADER ============ */
+    /* ============ HEADER (Improvement #6: Mobile icon-only + compact spacing for CTA) ============ */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(242, 240, 233, 0.88);
+      z-index: 120;
+      background: rgba(242, 240, 233, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       transition: background 0.3s var(--ease-cinematic), box-shadow 0.3s var(--ease-cinematic);
     }
     .site-header.scrolled {
-      background: rgba(250, 249, 245, 0.96);
+      background: rgba(250, 249, 245, 0.97);
       box-shadow: 0 8px 24px -10px rgba(24, 26, 24, 0.12);
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 68px;
       gap: 12px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: var(--charcoal);
+      flex-shrink: 0;
     }
     .brand-emblem {
       width: 40px;
@@ -191,6 +195,7 @@
       font-size: 0.95rem;
       position: relative;
       box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
     }
     .brand-emblem::after {
       content: '';
@@ -206,10 +211,26 @@
       color: var(--clay);
     }
 
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--charcoal-soft);
+    }
+    .header-nav a {
+      transition: color 0.2s ease;
+    }
+    .header-nav a:hover {
+      color: var(--moss);
+    }
+
     .header-controls {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .lang-pill {
@@ -220,8 +241,8 @@
       border-radius: var(--radius-pill);
     }
     .lang-btn {
-      padding: 6px 13px;
-      font-size: 0.78rem;
+      padding: 6px 12px;
+      font-size: 0.76rem;
       font-weight: 700;
       border-radius: var(--radius-pill);
       color: var(--charcoal-soft);
@@ -233,53 +254,92 @@
     }
 
     .header-cta {
-      display: none;
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--clay);
       color: var(--white);
       padding: 9px 16px;
       border-radius: var(--radius-pill);
       font-size: 0.82rem;
       font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px -6px rgba(204, 88, 51, 0.55);
       transition: transform 0.2s var(--ease-cinematic), background 0.2s ease;
     }
     .header-cta:hover {
       background: var(--clay-hover);
       transform: translateY(-1px);
     }
-
-    /* ============ CINEMATIC HERO ============ */
-    .hero {
-      position: relative;
-      background: var(--moss-deep);
-      color: var(--cream);
-      overflow: hidden;
-      padding: 48px 0 44px;
-      border-bottom: 1px solid rgba(242, 240, 233, 0.1);
+    .header-cta svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
-    /* Architectural corridor grid + atmospheric lighting (no heavy images) */
+    /* ============ HERO (Improvement #1: Dynamic Urban Cotonou / Toll / Digitalization Backdrop) ============ */
+    .hero {
+      position: relative;
+      background: var(--moss-night);
+      color: var(--cream);
+      overflow: hidden;
+      padding: 52px 0 48px;
+      border-bottom: 1px solid rgba(242, 240, 233, 0.12);
+    }
+
     .hero-backdrop {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 70% 60% at 85% 15%, rgba(204, 88, 51, 0.22) 0%, transparent 65%),
-        radial-gradient(ellipse 80% 70% at 10% 90%, rgba(46, 72, 54, 0.85) 0%, transparent 70%),
-        linear-gradient(160deg, var(--moss-night) 0%, var(--moss-deep) 55%, #243B2B 100%);
+        radial-gradient(ellipse 68% 58% at 82% 18%, rgba(204, 88, 51, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 65% at 15% 88%, rgba(46, 72, 54, 0.9) 0%, transparent 70%),
+        linear-gradient(155deg, #0D1710 0%, #16281C 52%, #1E3124 100%);
     }
-    .hero-lines {
+
+    /* Dynamic Urban Cotonou & Modern Toll Gantry Vector Artwork */
+    .hero-urban-visual {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.14;
-      background-image:
-        linear-gradient(to right, rgba(242, 240, 233, 0.18) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(242, 240, 233, 0.12) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 20%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 20%, transparent 100%);
+      overflow: hidden;
+      opacity: 0.52;
+    }
+    .hero-urban-visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-urban-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(13, 23, 16, 0.92) 0%, rgba(13, 23, 16, 0.72) 52%, rgba(13, 23, 16, 0.45) 100%);
+    }
+    .toll-beam {
+      animation: beamPulse 3.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .road-pulse {
+      stroke-dasharray: 28 36;
+      animation: roadFlow 2.6s linear infinite;
+    }
+    .road-pulse-reverse {
+      stroke-dasharray: 18 42;
+      animation: roadFlowRev 3.2s linear infinite;
+    }
+    @keyframes beamPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+    }
+    @keyframes roadFlow {
+      from { stroke-dashoffset: 64; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes roadFlowRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 60; }
     }
 
     .hero-grid {
@@ -297,12 +357,13 @@
       gap: 9px;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
-      background: rgba(242, 240, 233, 0.08);
-      border: 1px solid rgba(242, 240, 233, 0.18);
+      background: rgba(18, 30, 22, 0.75);
+      border: 1px solid rgba(242, 240, 233, 0.22);
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--cream);
       margin-bottom: 18px;
+      backdrop-filter: blur(8px);
     }
     .hero-eyebrow .pulse {
       width: 8px;
@@ -318,9 +379,9 @@
 
     .hero h1 {
       color: var(--cream);
-      font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       max-width: 24ch;
     }
     .hero h1 .highlight {
@@ -329,53 +390,60 @@
     }
 
     .hero-lead {
-      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
-      color: rgba(242, 240, 233, 0.86);
-      max-width: 560px;
-      margin-bottom: 26px;
+      font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+      color: rgba(242, 240, 233, 0.9);
+      max-width: 570px;
+      margin-bottom: 24px;
     }
 
-    /* Key Proof Strip (3 core value pillars upfront) */
     .hero-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .metric-chip {
-      background: rgba(18, 30, 22, 0.65);
-      border: 1px solid rgba(242, 240, 233, 0.14);
+      background: rgba(14, 24, 17, 0.8);
+      border: 1px solid rgba(242, 240, 233, 0.18);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      backdrop-filter: blur(8px);
+      padding: 12px 13px;
+      backdrop-filter: blur(10px);
     }
     .metric-chip .val {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--cream);
       margin-bottom: 2px;
     }
     .metric-chip .lbl {
       display: block;
-      font-size: 0.73rem;
-      color: rgba(242, 240, 233, 0.72);
+      font-size: 0.72rem;
+      color: rgba(242, 240, 233, 0.76);
       line-height: 1.35;
     }
 
-    /* Right Hero Visual: Tactile Mobility & SIRAT Pay Telemetry Card */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Right Hero Stage */
     .hero-stage {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
     .pass-card {
-      background: linear-gradient(145deg, #253B2C 0%, #16251B 100%);
-      border: 1px solid rgba(242, 240, 233, 0.2);
+      background: linear-gradient(145deg, rgba(37, 59, 44, 0.92) 0%, rgba(18, 30, 22, 0.95) 100%);
+      border: 1px solid rgba(242, 240, 233, 0.24);
       border-radius: var(--radius-md);
       padding: 22px;
       box-shadow: var(--shadow-float);
+      backdrop-filter: blur(14px);
       position: relative;
       overflow: hidden;
     }
@@ -393,16 +461,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      font-size: 0.75rem;
+      margin-bottom: 18px;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: rgba(242, 240, 233, 0.75);
+      color: rgba(242, 240, 233, 0.78);
     }
     .pass-tag {
-      background: rgba(204, 88, 51, 0.2);
+      background: rgba(204, 88, 51, 0.22);
       color: #F9B8A3;
-      border: 1px solid rgba(204, 88, 51, 0.45);
+      border: 1px solid rgba(204, 88, 51, 0.48);
       padding: 3px 10px;
       border-radius: var(--radius-pill);
       font-weight: 700;
@@ -413,24 +481,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
-      border-bottom: 1px dashed rgba(242, 240, 233, 0.16);
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(242, 240, 233, 0.18);
     }
     .pass-city strong {
       display: block;
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       color: var(--cream);
     }
     .pass-city span {
-      font-size: 0.74rem;
-      color: rgba(242, 240, 233, 0.65);
+      font-size: 0.72rem;
+      color: rgba(242, 240, 233, 0.68);
     }
     .pass-track {
       flex: 1;
       height: 2px;
-      background: rgba(242, 240, 233, 0.2);
+      background: rgba(242, 240, 233, 0.22);
       position: relative;
     }
     .pass-track::after {
@@ -449,53 +517,55 @@
       50% { left: calc(100% - 8px); }
       100% { left: 0%; }
     }
-
     .pass-rows {
       display: grid;
-      gap: 9px;
+      gap: 8px;
     }
     .pass-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82rem;
-      background: rgba(242, 240, 233, 0.05);
-      padding: 9px 12px;
+      gap: 8px;
+      font-size: 0.8rem;
+      background: rgba(242, 240, 233, 0.06);
+      padding: 8px 12px;
       border-radius: var(--radius-xs);
     }
     .pass-row span {
-      color: rgba(242, 240, 233, 0.8);
+      color: rgba(242, 240, 233, 0.82);
     }
     .pass-row strong {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #F4A288;
+      white-space: nowrap;
     }
 
     .school-mini-card {
       background: var(--cream-elevated);
       color: var(--charcoal);
       border-radius: var(--radius-sm);
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       border-left: 4px solid var(--clay);
+      box-shadow: var(--shadow-card);
     }
     .school-mini-card strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--charcoal);
     }
     .school-mini-card span {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--charcoal-soft);
     }
     .school-mini-pill {
       white-space: nowrap;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: var(--moss-tint);
       color: var(--moss);
@@ -503,10 +573,608 @@
       border-radius: var(--radius-pill);
     }
 
-    /* ============ UNIVERSE SWITCHER BAR ============ */
+    /* ============ BUTTONS ============ */
+    .btn-wa, .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--clay);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 14px 24px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 24px -8px rgba(204, 88, 51, 0.55);
+      transition: transform 0.22s var(--ease-cinematic), background 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .btn-wa:hover, .btn-primary:hover {
+      background: var(--clay-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(204, 88, 51, 0.65);
+    }
+    .btn-wa svg, .btn-primary svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .btn-moss {
+      background: var(--moss);
+      color: var(--white);
+      box-shadow: 0 10px 24px -8px rgba(46, 72, 54, 0.45);
+    }
+    .btn-moss:hover {
+      background: var(--moss-deep);
+      box-shadow: 0 14px 28px -8px rgba(46, 72, 54, 0.55);
+    }
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(242, 240, 233, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(242, 240, 233, 0.28);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      transition: all 0.22s var(--ease-cinematic);
+    }
+    .btn-ghost-light:hover {
+      background: rgba(242, 240, 233, 0.18);
+      border-color: rgba(242, 240, 233, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* ============ SHARED SECTION STYLES ============ */
+    .section {
+      padding: 64px 0;
+    }
+    .section-elevated {
+      background: var(--cream-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clay);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+      margin-bottom: 12px;
+      color: var(--charcoal);
+    }
+    .section-head p {
+      font-size: 1rem;
+      color: var(--charcoal-soft);
+    }
+
+    /* ============ STACKING CARDS (Improvement #2: Properly spaced, smooth scroll depth, airy blocks) ============ */
+    .stack-section {
+      padding: 68px 0 80px;
+      background: var(--cream);
+    }
+    .stack-list {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      padding-bottom: 24px;
+    }
+    .stack-card {
+      position: sticky;
+      top: calc(86px + var(--stack-index, 0) * 20px);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 36px;
+      box-shadow: 0 22px 48px -18px rgba(18, 30, 22, 0.16);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      transition: transform 0.32s var(--ease-cinematic), box-shadow 0.32s var(--ease-cinematic);
+      will-change: transform;
+    }
+    .stack-card.is-moss {
+      background: linear-gradient(145deg, var(--moss-deep) 0%, var(--moss-night) 100%);
+      color: var(--cream);
+      border-color: rgba(242, 240, 233, 0.16);
+    }
+    .stack-card.is-moss h3,
+    .stack-card.is-moss .stack-price-main {
+      color: var(--cream);
+    }
+    .stack-card.is-moss p,
+    .stack-card.is-moss .stack-list-items li {
+      color: rgba(242, 240, 233, 0.86);
+    }
+    .stack-card.is-elevated {
+      background: var(--cream-elevated);
+      border-color: var(--border-moss);
+    }
+
+    .stack-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .stack-index-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--clay);
+      color: var(--white);
+    }
+    .stack-type-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--moss-tint);
+      color: var(--moss);
+    }
+    .stack-card.is-moss .stack-type-pill {
+      background: rgba(242, 240, 233, 0.12);
+      color: #F4A288;
+    }
+
+    .stack-card h3 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      margin-bottom: 10px;
+    }
+    .stack-card p {
+      font-size: 0.95rem;
+      color: var(--charcoal-soft);
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+    .stack-list-items {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stack-list-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--charcoal-soft);
+    }
+    .stack-list-items li .chk {
+      color: var(--clay);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .stack-card.is-moss .stack-list-items li .chk {
+      color: #F4A288;
+    }
+
+    .stack-pricing-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stack-card.is-moss .stack-pricing-box {
+      background: rgba(242, 240, 233, 0.06);
+      border-color: rgba(242, 240, 233, 0.16);
+    }
+    .stack-price-main {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+    .stack-price-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--clay);
+      font-weight: 600;
+    }
+    .stack-card.is-moss .stack-price-sub {
+      color: #F4A288;
+    }
+    .stack-mini-grid {
+      display: grid;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .stack-card.is-moss .stack-mini-grid {
+      border-top-color: rgba(242, 240, 233, 0.18);
+    }
+    .stack-mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.83rem;
+    }
+    .stack-mini-row strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+    }
+
+    /* ============ SECTION PROTOCOLE / PARCOURS (Improvement #3: Adaptive Sticky inside a single 100vh) ============ */
+    .protocol-section {
+      position: relative;
+      background: var(--moss-deep);
+      color: var(--cream);
+      padding: 0;
+      border-top: 1px solid rgba(242, 240, 233, 0.1);
+      border-bottom: 1px solid rgba(242, 240, 233, 0.1);
+      /* Single 100vh track so user never gets stuck in endless scroll */
+      min-height: 100vh;
+    }
+    .protocol-sticky-frame {
+      position: sticky;
+      top: 68px;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      padding: 28px 0;
+    }
+    .protocol-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      width: 100%;
+    }
+    .protocol-left .section-kicker {
+      color: #F4A288;
+    }
+    .protocol-left h2 {
+      color: var(--cream);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-bottom: 10px;
+    }
+    .protocol-left > p {
+      color: rgba(242, 240, 233, 0.8);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+    .protocol-steps {
+      display: grid;
+      gap: 10px;
+    }
+    .protocol-step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(242, 240, 233, 0.05);
+      border: 1px solid rgba(242, 240, 233, 0.12);
+      color: var(--cream);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.25s var(--ease-cinematic);
+    }
+    .protocol-step-btn:hover {
+      background: rgba(242, 240, 233, 0.1);
+    }
+    .protocol-step-btn.active {
+      background: rgba(204, 88, 51, 0.18);
+      border-color: var(--clay);
+      box-shadow: 0 10px 26px -12px rgba(204, 88, 51, 0.5);
+    }
+    .protocol-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(242, 240, 233, 0.1);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .protocol-step-btn.active .protocol-num {
+      background: var(--clay);
+      color: var(--white);
+    }
+    .protocol-step-btn strong {
+      display: block;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+    .protocol-step-btn span {
+      display: block;
+      font-size: 0.82rem;
+      color: rgba(242, 240, 233, 0.74);
+      line-height: 1.4;
+    }
+
+    .protocol-stage-card {
+      background: var(--cream-elevated);
+      color: var(--charcoal);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(242, 240, 233, 0.25);
+    }
+    .protocol-stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .protocol-stage-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--moss);
+      background: var(--moss-tint);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+    .protocol-stage-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      color: var(--charcoal);
+    }
+    .protocol-stage-card p {
+      font-size: 0.92rem;
+      color: var(--charcoal-soft);
+      margin-bottom: 16px;
+    }
+    .protocol-bullets {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+    .protocol-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.87rem;
+      color: var(--charcoal);
+      background: var(--cream);
+      padding: 9px 12px;
+      border-radius: var(--radius-xs);
+    }
+    .protocol-bullets li .dot-ok {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--moss);
+      flex-shrink: 0;
+    }
+    .protocol-progress-bar {
+      height: 5px;
+      background: var(--moss-tint);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .protocol-progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--clay);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease-cinematic);
+    }
+
+    /* ============ CARTE PAIEMENT & SUIVI CERTIFIÉ (Improvement #4: Verification pill + aesthetic radiating elements) ============ */
+    .certified-section {
+      padding: 68px 0;
+      background: var(--cream-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .certified-card {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #16261B 0%, #0F1A12 100%);
+      color: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 42px 38px;
+      overflow: hidden;
+      border: 1px solid rgba(242, 240, 233, 0.16);
+      box-shadow: var(--shadow-float);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    /* Aesthetic radiating rays & halos */
+    .certified-rays {
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      background:
+        conic-gradient(
+          from 0deg at 78% 50%,
+          rgba(204, 88, 51, 0.08) 0deg 18deg,
+          transparent 18deg 45deg,
+          rgba(227, 168, 87, 0.07) 45deg 60deg,
+          transparent 60deg 90deg,
+          rgba(46, 72, 54, 0.25) 90deg 112deg,
+          transparent 112deg 150deg,
+          rgba(204, 88, 51, 0.07) 150deg 172deg,
+          transparent 172deg 220deg,
+          rgba(227, 168, 87, 0.08) 220deg 242deg,
+          transparent 242deg 360deg
+        );
+      animation: raysRotate 32s linear infinite;
+      opacity: 0.9;
+    }
+    @keyframes raysRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .certified-halo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      background: rgba(242, 240, 233, 0.05);
+      border: 1px solid rgba(242, 240, 233, 0.14);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(10px);
+    }
+    .seal-orbit {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+    .seal-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px dashed rgba(227, 168, 87, 0.55);
+      animation: sealSpin 18s linear infinite;
+    }
+    .seal-ring-outer {
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes sealSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+    .seal-core {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22C55E, #16A34A);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.42);
+      position: relative;
+      z-index: 2;
+    }
+    .seal-core svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .certified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86EFAC;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .certified-pill .ok-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px #4ADE80;
+    }
+    .certified-content {
+      position: relative;
+      z-index: 2;
+    }
+    .certified-content h3 {
+      color: var(--cream);
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      margin-bottom: 10px;
+    }
+    .certified-content p {
+      color: rgba(242, 240, 233, 0.84);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+    .flow-chain {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+      font-size: 0.74rem;
+    }
+    .flow-node {
+      flex: 1;
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: var(--radius-xs);
+      background: rgba(242, 240, 233, 0.08);
+      border: 1px solid rgba(242, 240, 233, 0.14);
+      color: var(--cream);
+      font-weight: 600;
+    }
+    .flow-node.target {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .flow-arrow {
+      color: #F4A288;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .certified-meta {
+      width: 100%;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(242, 240, 233, 0.18);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: rgba(242, 240, 233, 0.75);
+    }
+
+    /* ============ UNIVERSE SWITCHER & BRANCH DETAILS ============ */
     .switcher-band {
       background: var(--cream);
-      padding: 28px 0 8px;
+      padding: 44px 0 8px;
     }
     .universe-tabs {
       display: grid;
@@ -546,7 +1214,6 @@
       place-items: center;
       background: var(--moss-tint);
       color: var(--moss);
-      transition: all 0.25s ease;
     }
     .tab-btn.active .tab-icon-box {
       background: var(--clay);
@@ -554,10 +1221,9 @@
     }
     .tab-title {
       font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       display: block;
-      color: inherit;
     }
     .tab-desc {
       font-size: 0.8rem;
@@ -565,13 +1231,10 @@
       display: block;
     }
     .tab-btn.active .tab-desc {
-      color: rgba(242, 240, 233, 0.8);
+      color: rgba(242, 240, 233, 0.82);
     }
 
-    /* ============ TAB PANELS ============ */
-    .universe-pane {
-      display: none;
-    }
+    .universe-pane { display: none; }
     .universe-pane.active {
       display: block;
       animation: paneReveal 0.35s var(--ease-cinematic);
@@ -581,266 +1244,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .section {
-      padding: 56px 0;
-    }
-    .section-elevated {
-      background: var(--cream-elevated);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head {
-      max-width: 760px;
-      margin: 0 auto 38px;
-      text-align: center;
-    }
-    .section-kicker {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--clay);
-      margin-bottom: 10px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.65rem, 3.4vw, 2.45rem);
-      margin-bottom: 12px;
-      color: var(--charcoal);
-    }
-    .section-head p {
-      font-size: 1.02rem;
-      color: var(--charcoal-soft);
-    }
-
-    /* ============ STEPS ("COMMENT ÇA MARCHE") ============ */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.28s var(--ease-cinematic), border-color 0.28s ease;
-    }
-    .step-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--moss);
-    }
-    .step-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--moss);
-      color: var(--cream);
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-    }
-    .step-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-      color: var(--charcoal);
-    }
-    .step-card p {
-      font-size: 0.94rem;
-      color: var(--charcoal-soft);
-      margin-bottom: 18px;
-      flex: 1;
-    }
-    .step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      align-self: flex-start;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--moss-tint);
-      color: var(--moss);
-    }
-    .step-pill.pilot {
-      background: var(--clay-tint);
-      color: var(--clay-hover);
-    }
-
-    /* ============ PRICING & REGULATORY BLOCK ============ */
-    .pricing-layout {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .pricing-card {
-      background: var(--moss-deep);
-      color: var(--cream);
-      border-radius: var(--radius-lg);
-      padding: 36px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-float);
-      position: relative;
-      overflow: hidden;
-    }
-    .pricing-card::after {
-      content: '';
-      position: absolute;
-      bottom: -60px;
-      right: -60px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(204, 88, 51, 0.25), transparent 70%);
-      pointer-events: none;
-    }
-    .pricing-badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--clay);
-      color: var(--white);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 16px;
-    }
-    .pricing-card h3 {
-      color: var(--cream);
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
-    .price-figure {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-size: clamp(2.1rem, 4vw, 2.9rem);
-      font-weight: 800;
-      color: var(--white);
-      margin: 10px 0 4px;
-    }
-    .price-unit {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: rgba(242, 240, 233, 0.78);
-    }
-    .price-features {
-      list-style: none;
-      margin: 22px 0 26px;
-      display: grid;
-      gap: 11px;
-    }
-    .price-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.93rem;
-      color: rgba(242, 240, 233, 0.9);
-    }
-    .price-features li .chk {
-      color: #F4A288;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    /* Regulatory & Card Activation Box */
-    .compliance-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
-    }
-    .sirat-highlight {
-      background: var(--cream);
-      border: 1px solid var(--border-moss);
-      border-left: 4px solid var(--clay);
-      border-radius: var(--radius-sm);
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-    .sirat-highlight .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--clay-hover);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .sirat-highlight h4 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-      color: var(--charcoal);
-    }
-    .sirat-highlight p {
-      font-size: 0.9rem;
-      color: var(--charcoal-soft);
-    }
-    .regulatory-box {
-      background: var(--cream-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-      font-size: 0.86rem;
-      color: var(--charcoal-soft);
-      line-height: 1.55;
-    }
-
-    /* ============ CTA BUTTONS ============ */
-    .btn-wa {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--clay);
-      color: var(--white);
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 15px 26px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 10px 24px -8px rgba(204, 88, 51, 0.55);
-      transition: transform 0.22s var(--ease-cinematic), background 0.22s ease, box-shadow 0.22s ease;
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
-    .btn-wa:hover {
-      background: var(--clay-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -8px rgba(204, 88, 51, 0.65);
-    }
-    .btn-wa svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-    .btn-wa.btn-moss {
-      background: var(--moss);
-      box-shadow: 0 10px 24px -8px rgba(46, 72, 54, 0.45);
-    }
-    .btn-wa.btn-moss:hover {
-      background: var(--moss-deep);
-    }
-
-    /* ============ PILOTS SECTION (Honest, Zero Fake Testimonials) ============ */
     .pilot-panel {
       background: var(--white);
       border: 1px solid var(--border);
@@ -850,21 +1253,21 @@
       box-shadow: var(--shadow-card);
     }
     .pilot-panel h3 {
-      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
       margin-bottom: 10px;
     }
     .pilot-panel > p {
-      max-width: 660px;
-      margin: 0 auto 26px;
+      max-width: 680px;
+      margin: 0 auto 24px;
       color: var(--charcoal-soft);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
     .pilot-pillars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       text-align: left;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .pillar {
       background: var(--cream);
@@ -883,11 +1286,6 @@
       color: var(--charcoal-soft);
     }
 
-    /* Hidden Testimonials Placeholder — only activated with written consent */
-    .testimonials-placeholder {
-      display: none;
-    }
-
     /* ============ FAQ ============ */
     .faq-list {
       max-width: 780px;
@@ -902,9 +1300,7 @@
       overflow: hidden;
       transition: border-color 0.2s ease;
     }
-    .faq-item.open {
-      border-color: var(--moss);
-    }
+    .faq-item.open { border-color: var(--moss); }
     .faq-q {
       width: 100%;
       display: flex;
@@ -925,20 +1321,16 @@
       transition: transform 0.25s var(--ease-cinematic);
       flex-shrink: 0;
     }
-    .faq-item.open .faq-plus {
-      transform: rotate(45deg);
-    }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
     .faq-a {
       display: none;
       padding: 0 22px 18px;
       font-size: 0.92rem;
       color: var(--charcoal-soft);
     }
-    .faq-item.open .faq-a {
-      display: block;
-    }
+    .faq-item.open .faq-a { display: block; }
 
-    /* ============ FINAL CONVERSION BAND ============ */
+    /* ============ FINAL BAND & FOOTER ============ */
     .final-band {
       background: var(--moss-night);
       color: var(--cream);
@@ -952,15 +1344,14 @@
       margin-bottom: 12px;
     }
     .final-band p {
-      color: rgba(242, 240, 233, 0.8);
-      max-width: 600px;
-      margin: 0 auto 28px;
+      color: rgba(242, 240, 233, 0.82);
+      max-width: 620px;
+      margin: 0 auto 26px;
     }
 
-    /* ============ FOOTER ============ */
     .site-footer {
       background: #0D140F;
-      color: rgba(242, 240, 233, 0.72);
+      color: rgba(242, 240, 233, 0.74);
       padding: 44px 0 28px;
       font-size: 0.86rem;
     }
@@ -1015,6 +1406,196 @@
       font-size: 0.8rem;
     }
 
+    /* ============ MODAL FORM (Improvement #5: 6-field form + stylized left card) ============ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(12, 20, 15, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeInModal 0.22s var(--ease-cinematic);
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--cream-elevated);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(242, 240, 233, 0.2);
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      color: var(--charcoal);
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      z-index: 10;
+      transition: background 0.2s ease;
+    }
+    .modal-close:hover {
+      background: var(--clay);
+      color: var(--white);
+    }
+    .modal-aside {
+      background: linear-gradient(155deg, var(--moss-deep) 0%, var(--moss-night) 100%);
+      color: var(--cream);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .modal-aside::after {
+      content: '';
+      position: absolute;
+      bottom: -55px;
+      right: -55px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(204, 88, 51, 0.34), transparent 70%);
+      pointer-events: none;
+    }
+    .modal-aside h3 {
+      color: var(--cream);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+    .modal-aside p {
+      font-size: 0.88rem;
+      color: rgba(242, 240, 233, 0.8);
+    }
+    .aside-cards {
+      display: grid;
+      gap: 10px;
+    }
+    .aside-stat {
+      background: rgba(242, 240, 233, 0.07);
+      border: 1px solid rgba(242, 240, 233, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .aside-stat strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: #F4A288;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .aside-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.38);
+      color: #86EFAC;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .modal-form-wrap {
+      padding: 34px 30px;
+    }
+    .modal-form-wrap h4 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      color: var(--charcoal);
+    }
+    .modal-form-sub {
+      font-size: 0.85rem;
+      color: var(--charcoal-muted);
+      margin-bottom: 18px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-moss);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+    }
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--clay);
+    }
+    .form-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .form-note {
+      font-size: 0.76rem;
+      color: var(--charcoal-muted);
+      text-align: center;
+    }
+    .form-success-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--moss-tint);
+      border: 1px solid var(--moss);
+      color: var(--moss-deep);
+      font-size: 0.85rem;
+    }
+    .form-success-box.visible {
+      display: block;
+    }
+
     /* ============ FLOATING WHATSAPP ============ */
     .wa-fab {
       position: fixed;
@@ -1043,7 +1624,7 @@
       fill: currentColor;
     }
 
-    /* Scroll reveal animations */
+    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -1055,35 +1636,95 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
-      .pass-track::after, .hero-eyebrow .pulse { animation: none; }
+      .pass-track::after, .hero-eyebrow .pulse, .toll-beam, .road-pulse, .road-pulse-reverse, .certified-rays, .seal-ring, .seal-ring-outer { animation: none; }
     }
 
     /* ============ RESPONSIVE ============ */
-    @media (min-width: 720px) {
-      .header-cta { display: inline-flex; }
-    }
     @media (max-width: 960px) {
-      .hero-grid, .pricing-layout {
-        grid-template-columns: 1fr;
-      }
-      .steps-grid, .pilot-pillars {
-        grid-template-columns: 1fr;
-      }
+      .hero-grid,
+      .stack-card,
+      .protocol-layout,
+      .certified-card,
+      .pilot-pillars,
       .footer-grid {
         grid-template-columns: 1fr;
+      }
+      .header-nav {
+        display: none;
+      }
+      .protocol-section {
+        min-height: auto;
+      }
+      .protocol-sticky-frame {
+        position: relative;
+        top: 0;
+        min-height: auto;
+        padding: 48px 0;
+      }
+      .stack-card {
+        position: relative;
+        top: auto;
+        padding: 26px 22px;
+      }
+      .stack-list {
         gap: 24px;
       }
-    }
-    @media (max-width: 640px) {
-      .hero { padding: 34px 0 32px; }
-      .hero-metrics {
+      .modal-dialog {
         grid-template-columns: 1fr;
       }
-      .universe-tabs {
-        grid-template-columns: 1fr;
-      }
-      .pricing-card, .compliance-card, .pilot-panel {
+      .modal-aside {
         padding: 24px 20px;
+      }
+      .modal-form-wrap {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Improvement #6: Mobile Navbar — hide logo text, keep EP emblem, tighten spacing to make room for CTA */
+    @media (max-width: 719px) {
+      .header-inner {
+        height: 62px;
+        gap: 8px;
+      }
+      .brand-text {
+        display: none;
+      }
+      .brand-emblem {
+        width: 38px;
+        height: 38px;
+      }
+      .header-controls {
+        gap: 6px;
+      }
+      .lang-pill {
+        padding: 2px;
+      }
+      .lang-btn {
+        padding: 5px 9px;
+        font-size: 0.72rem;
+      }
+      .header-cta {
+        padding: 8px 12px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 34px 0 34px; }
+      .hero-metrics,
+      .universe-tabs,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .certified-card {
+        padding: 26px 20px;
+      }
+      .flow-chain {
+        flex-direction: column;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
       }
       .wa-fab .fab-label {
         display: none;
@@ -1097,23 +1738,30 @@
 <body>
   <div class="noise-layer" aria-hidden="true"></div>
 
-  <!-- Top Corridor / Pilot Strip -->
+  <!-- Top Corridor / Benin Operations Strip -->
   <div class="corridor-strip">
     <span class="dot" aria-hidden="true"></span>
     <span class="i18n"
-      data-fr="Cotonou, Bénin • Gestion Ride &amp; School, rappels d'échéances &amp; cartes SIRAT Pay — Phase pilote"
-      data-en="Cotonou, Benin • Ride &amp; School fleet management, statutory reminders &amp; SIRAT Pay cards — Pilot phase">
-      Cotonou, Bénin • Gestion Ride &amp; School, rappels d'échéances &amp; cartes SIRAT Pay — Phase pilote
+      data-fr="Opérations au Bénin (Cotonou &amp; corridors) • SIRAT Pay, Ride &amp; Scolarité privée • Vision UEMOA / CEMAC"
+      data-en="Operations in Benin (Cotonou &amp; corridors) • SIRAT Pay, Ride &amp; Private School Tuition • UEMOA / CEMAC Vision">
+      Opérations au Bénin (Cotonou &amp; corridors) • SIRAT Pay, Ride &amp; Scolarité privée • Vision UEMOA / CEMAC
     </span>
   </div>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (Mobile: icon only + compact spacing for CTA) -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="EasyPay&amp;Tech">
         <div class="brand-emblem">EP</div>
-        <span>EasyPay<span class="brand-amp">&amp;</span>Tech</span>
+        <span class="brand-text">EasyPay<span class="brand-amp">&amp;</span>Tech</span>
       </a>
+
+      <nav class="header-nav" aria-label="Navigation principale">
+        <a href="#offres" class="i18n" data-fr="Nos offres" data-en="Offers">Nos offres</a>
+        <a href="#protocole" class="i18n" data-fr="Protocole" data-en="Protocol">Protocole</a>
+        <a href="#certifie" class="i18n" data-fr="Paiement certifié" data-en="Certified flow">Paiement certifié</a>
+        <a href="#branches" class="i18n" data-fr="Ride &amp; School" data-en="Ride &amp; School">Ride &amp; School</a>
+      </nav>
 
       <div class="header-controls">
         <div class="lang-pill" role="group" aria-label="Sélecteur de langue">
@@ -1121,102 +1769,403 @@
           <button class="lang-btn" id="btn-en" onclick="setLanguage('en')" aria-pressed="false">EN</button>
         </div>
 
-        <a href="https://wa.me/2290190080593"
-           class="header-cta dynamic-wa"
-           data-cta-type="context"
-           target="_blank"
-           rel="noopener noreferrer">
-          <span class="i18n" data-fr="Test pilote WhatsApp" data-en="WhatsApp Pilot">Test pilote WhatsApp</span>
-        </a>
+        <button type="button" class="header-cta" onclick="openQuoteModal('sirat_ride')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span class="i18n" data-fr="Activer / Devis" data-en="Activate / Quote">Activer / Devis</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Cinematic Hero -->
+  <!-- Hero with Dynamic Urban Cotonou & Modern Toll Gantry Backdrop -->
   <section class="hero" id="top">
     <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="hero-lines" aria-hidden="true"></div>
+    <div class="hero-urban-visual" aria-hidden="true">
+      <svg viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGlow" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#CC5833" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#2E4836" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#121E16" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="gantryBeam" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F4A288" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#F4A288" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Urban Cotonou Horizon & Silhouette -->
+        <rect width="1440" height="680" fill="url(#skyGlow)" />
+        <g fill="#0D1610" opacity="0.88">
+          <rect x="40" y="340" width="70" height="170" rx="3"/>
+          <rect x="130" y="295" width="90" height="215" rx="3"/>
+          <rect x="240" y="355" width="60" height="155" rx="3"/>
+          <rect x="780" y="310" width="78" height="200" rx="3"/>
+          <rect x="880" y="250" width="110" height="260" rx="4"/>
+          <rect x="1010" y="290" width="84" height="220" rx="3"/>
+          <rect x="1120" y="220" width="95" height="290" rx="4"/>
+          <rect x="1235" y="280" width="80" height="230" rx="3"/>
+          <rect x="1335" y="325" width="90" height="185" rx="3"/>
+        </g>
+
+        <!-- Illuminated Building Windows (School & City Blocks) -->
+        <g fill="#E3A857" opacity="0.35">
+          <rect x="900" y="275" width="12" height="16" rx="2"/>
+          <rect x="922" y="275" width="12" height="16" rx="2"/>
+          <rect x="944" y="275" width="12" height="16" rx="2"/>
+          <rect x="900" y="305" width="12" height="16" rx="2"/>
+          <rect x="944" y="305" width="12" height="16" rx="2"/>
+          <rect x="1142" y="246" width="14" height="18" rx="2"/>
+          <rect x="1168" y="246" width="14" height="18" rx="2"/>
+          <rect x="1142" y="278" width="14" height="18" rx="2"/>
+        </g>
+
+        <!-- Modern Toll Gantry (Poste de péage moderne) -->
+        <g>
+          <rect x="720" y="360" width="18" height="165" fill="#2A4232"/>
+          <rect x="1265" y="340" width="18" height="185" fill="#2A4232"/>
+          <rect x="695" y="335" width="620" height="28" rx="6" fill="#243B2B" stroke="#F4A288" stroke-opacity="0.45" stroke-width="1.5"/>
+          <rect x="850" y="342" width="110" height="14" rx="4" fill="#CC5833" opacity="0.85"/>
+          <rect x="1020" y="342" width="110" height="14" rx="4" fill="#22C55E" opacity="0.7"/>
+          <!-- RFID / SIRAT Pay Scanning Beams -->
+          <polygon points="865,363 945,363 980,520 830,520" fill="url(#gantryBeam)" class="toll-beam"/>
+          <polygon points="1035,363 1115,363 1150,520 1000,520" fill="url(#gantryBeam)" class="toll-beam"/>
+        </g>
+
+        <!-- Highway Perspective Lanes & Digital Payment Flows (Axe Cotonou) -->
+        <path d="M 0 560 Q 520 500 1440 485 L 1440 680 L 0 680 Z" fill="#0A120D" opacity="0.9"/>
+        <path d="M 0 585 Q 520 528 1440 512" fill="none" stroke="#F4A288" stroke-width="3" class="road-pulse"/>
+        <path d="M 0 622 Q 520 565 1440 546" fill="none" stroke="#22C55E" stroke-width="2.5" opacity="0.7" class="road-pulse-reverse"/>
+        <path d="M 0 652 Q 540 598 1440 580" fill="none" stroke="rgba(242,240,233,0.28)" stroke-width="1.5"/>
+
+        <!-- Digital Nodes (Mobile Money & Fleet Sync) -->
+        <g stroke="#F4A288" stroke-opacity="0.32" stroke-width="1.2" fill="none">
+          <circle cx="905" cy="180" r="34"/>
+          <circle cx="905" cy="180" r="56" stroke-dasharray="5 5"/>
+          <line x1="905" y1="214" x2="905" y2="335"/>
+          <line x1="905" y1="180" x2="1075" y2="265"/>
+          <circle cx="1075" cy="265" r="22"/>
+        </g>
+        <circle cx="905" cy="180" r="6" fill="#CC5833"/>
+        <circle cx="1075" cy="265" r="5" fill="#22C55E"/>
+      </svg>
+    </div>
+    <div class="hero-urban-scrim" aria-hidden="true"></div>
 
     <div class="container hero-grid">
       <div>
         <div class="hero-eyebrow">
           <span class="pulse" aria-hidden="true"></span>
           <span class="i18n"
-            data-fr="Corridors du Bénin &amp; Mobilité Éducative"
-            data-en="Benin Transport Corridors &amp; School Mobility">
-            Corridors du Bénin &amp; Mobilité Éducative
+            data-fr="Bénin : Péages SIRAT Pay, Flottes Ride &amp; Écoles Privées"
+            data-en="Benin: SIRAT Pay Tolls, Ride Fleets &amp; Private Schools">
+            Bénin : Péages SIRAT Pay, Flottes Ride &amp; Écoles Privées
           </span>
         </div>
 
         <h1 class="i18n"
-          data-fr="Simplifiez et digitalisez vos paiements, vos échéances véhicules et votre suivi de mobilité <span class='highlight'>au Bénin et en Afrique de l'Ouest</span>"
-          data-en="Simplify and digitize your payments, vehicle deadlines, and mobility tracking <span class='highlight'>in Benin and West Africa</span>">
-          Simplifiez et digitalisez vos paiements, vos échéances véhicules et votre suivi de mobilité <span class="highlight">au Bénin et en Afrique de l'Ouest</span>
+          data-fr="Digitalisez vos péages <span class='highlight'>SIRAT Pay</span>, vos véhicules et vos frais de scolarité au Bénin"
+          data-en="Digitize your <span class='highlight'>SIRAT Pay</span> tolls, vehicle tracking, and school tuition in Benin">
+          Digitalisez vos péages <span class="highlight">SIRAT Pay</span>, vos véhicules et vos frais de scolarité au Bénin
         </h1>
 
         <p class="hero-lead i18n"
-          data-fr="EasyPay&amp;Tech centralise vos échéances réglementaires (TVM, visite technique, assurance), l'activation de vos cartes SIRAT Pay et le suivi financier de vos véhicules de transport ou d'école au Bénin."
-          data-en="EasyPay&amp;Tech centralizes statutory vehicle deadlines (TVM, technical inspection, insurance), SIRAT Pay card activation, and financial tracking for fleets and schools in Benin.">
-          EasyPay&amp;Tech centralise vos échéances réglementaires (TVM, visite technique, assurance), l'activation de vos cartes SIRAT Pay et le suivi financier de vos véhicules de transport ou d'école au Bénin.
+          data-fr="Opérationnel au Bénin : encaissement et suivi des frais de scolarité sans transit personnel pour les écoles privées, et gestion véhicule EasyPay&amp;Tech Ride avec SIRAT Pay en produit d'appel. Vision d'expansion : zone UEMOA / CEMAC."
+          data-en="Live in Benin: direct tuition collection and tracking for private schools without personal account transit, plus EasyPay&amp;Tech Ride vehicle management anchored by SIRAT Pay. Expansion vision: UEMOA / CEMAC.">
+          Opérationnel au Bénin : encaissement et suivi des frais de scolarité sans transit personnel pour les écoles privées, et gestion véhicule EasyPay&amp;Tech Ride avec SIRAT Pay en produit d'appel. Vision d'expansion : zone UEMOA / CEMAC.
         </p>
 
         <div class="hero-metrics">
+          <div class="metric-chip">
+            <span class="val">2 500 FCFA</span>
+            <span class="lbl i18n" data-fr="Carte SIRAT Pay (+100 F/passage)" data-en="SIRAT Pay card (+100 F/pass)">Carte SIRAT Pay (+100 F/passage)</span>
+          </div>
           <div class="metric-chip">
             <span class="val">2 000 FCFA</span>
             <span class="lbl i18n" data-fr="Ride / mois / véhicule" data-en="Ride / month / vehicle">Ride / mois / véhicule</span>
           </div>
           <div class="metric-chip">
             <span class="val">20 000 FCFA</span>
-            <span class="lbl i18n" data-fr="School / mois / établissement" data-en="School / month / institution">School / mois / établissement</span>
-          </div>
-          <div class="metric-chip">
-            <span class="val">2 500 FCFA</span>
-            <span class="lbl i18n" data-fr="Carte SIRAT Pay (14j ouvrables)" data-en="SIRAT Pay card (14 bus. days)">Carte SIRAT Pay (14j ouvrables)</span>
+            <span class="lbl i18n" data-fr="Scolarité / mois / école" data-en="School / month / institution">Scolarité / mois / école</span>
           </div>
         </div>
 
-        <a href="https://wa.me/2290190080593"
-           class="btn-wa dynamic-wa"
-           data-cta-type="context"
-           target="_blank"
-           rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-          <span class="i18n" data-fr="Demander un test pilote sur WhatsApp" data-en="Request a WhatsApp pilot test">Demander un test pilote sur WhatsApp</span>
-        </a>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" onclick="openQuoteModal('sirat_ride')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            <span class="i18n" data-fr="Activer SIRAT Pay / Ride" data-en="Activate SIRAT Pay / Ride">Activer SIRAT Pay / Ride</span>
+          </button>
+
+          <button type="button" class="btn-ghost-light" onclick="openQuoteModal('school')">
+            <span class="i18n" data-fr="Demander un devis Scolarité" data-en="Request a School Quote">Demander un devis Scolarité</span>
+          </button>
+        </div>
       </div>
 
       <!-- Tactile Field Telemetry Card -->
       <div class="hero-stage" aria-label="Aperçu terrain EasyPay&Tech">
         <div class="pass-card">
           <div class="pass-top">
-            <span class="i18n" data-fr="Corridor Bénin • Suivi Actif" data-en="Benin Corridor • Active Tracking">Corridor Bénin • Suivi Actif</span>
+            <span class="i18n" data-fr="Axe Cotonou • Péages &amp; Pesages" data-en="Cotonou Axis • Tolls &amp; Weighbridges">Axe Cotonou • Péages &amp; Pesages</span>
             <span class="pass-tag">SIRAT PAY</span>
           </div>
 
           <div class="pass-route">
             <div class="pass-city">
               <strong>Cotonou</strong>
-              <span class="i18n" data-fr="Point de départ" data-en="Origin hub">Point de départ</span>
+              <span class="i18n" data-fr="Siège &amp; Corridors" data-en="HQ &amp; Corridors">Siège &amp; Corridors</span>
             </div>
             <div class="pass-track" aria-hidden="true"></div>
             <div class="pass-city" style="text-align: right;">
-              <strong>Malanville</strong>
-              <span class="i18n" data-fr="Péages &amp; Pesages" data-en="Tolls &amp; Weighbridges">Péages &amp; Pesages</span>
+              <strong>Bénin</strong>
+              <span class="i18n" data-fr="Postes de péage" data-en="Toll plazas">Postes de péage</span>
             </div>
           </div>
 
           <div class="pass-rows">
             <div class="pass-row">
-              <span class="i18n" data-fr="Activation carte SIRAT Pay (unique)" data-en="SIRAT Pay card activation (one-time)">Activation carte SIRAT Pay (unique)</span>
-              <strong>2 500 FCFA</strong>
+              <span class="i18n" data-fr="Tarif passage péage" data-en="Toll passage rate">Tarif passage péage</span>
+              <strong class="i18n" data-fr="Réel + 100 FCFA" data-en="Actual + 100 FCFA">Réel + 100 FCFA</strong>
             </div>
             <div class="pass-row">
-              <span class="i18n" data-fr="Délai de délivrance carte" data-en="Card delivery timeframe">Délai de délivrance carte</span>
-              <strong class="i18n" data-fr="14 j. ouvrables" data-en="14 bus. days">14 j. ouvrables</strong>
+              <span class="i18n" data-fr="Pack 20 passages" data-en="20-passage pack">Pack 20 passages</span>
+              <strong>8 000 FCFA</strong>
             </div>
             <div class="pass-row">
-              <span class="i18n" data-fr="Rappels TVM • Visite • Assurance" data-en="TVM • Inspection • Insurance alerts">Rappels TVM • Visite • Assurance</span>
-              <strong class="i18n" data-fr="CENTRALISÉS" data-en="CENTRALIZED">CENTRALISÉS</strong>
+              <span class="i18n" data-fr="TVM • Assurance • Visite (partenaires)" data-en="TVM • Insurance • Inspection (partners)">TVM • Assurance • Visite (partenaires)</span>
+              <strong class="i18n" data-fr="SUIVI RIDE" data-en="RIDE TRACKING">SUIVI RIDE</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-mini-card">
+          <div>
+            <strong class="i18n" data-fr="Écoles Privées • Suivi Scolarité" data-en="Private Schools • Tuition Tracking">Écoles Privées • Suivi Scolarité</strong>
+            <span class="i18n" data-fr="Encaissement direct compte école • Relances &amp; espèces" data-en="Direct to school account • Reminders &amp; cash log">Encaissement direct compte école • Relances &amp; espèces</span>
+          </div>
+          <span class="school-mini-pill">20 000 F / mois</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       IMPROVEMENT #2 : CARTES EMPILÉES (STACKING CARDS)
+       ========================================================= -->
+  <section class="stack-section" id="offres">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker i18n" data-fr="Nos Offres Claires au Bénin" data-en="Clear Offers in Benin">Nos Offres Claires au Bénin</span>
+        <h2 class="i18n" data-fr="Des solutions concrètes, sans promesses exagérées" data-en="Concrete solutions with full pricing transparency">Des solutions concrètes, sans promesses exagérées</h2>
+        <p class="i18n"
+          data-fr="Parcourez nos trois briques opérationnelles au Bénin : péage SIRAT Pay en produit d'appel, gestion véhicule Ride et suivi des frais de scolarité pour écoles privées."
+          data-en="Explore our three operational pillars in Benin: SIRAT Pay toll cards, Ride vehicle management, and tuition collection for private schools.">
+          Parcourez nos trois briques opérationnelles au Bénin : péage SIRAT Pay en produit d'appel, gestion véhicule Ride et suivi des frais de scolarité pour écoles privées.
+        </p>
+      </div>
+
+      <div class="stack-list">
+        <!-- Stacking Card 1 : SIRAT Pay -->
+        <article class="stack-card" style="--stack-index: 0;">
+          <div>
+            <div class="stack-badge-row">
+              <span class="stack-index-pill">01 • SIRAT PAY</span>
+              <span class="stack-type-pill i18n" data-fr="Produit d'appel Péage &amp; Pesage" data-en="Toll &amp; Weighbridge Entry Offer">Produit d'appel Péage &amp; Pesage</span>
+            </div>
+            <h3 class="i18n" data-fr="Cartes SIRAT Pay &amp; Passages Péage au Bénin" data-en="SIRAT Pay Cards &amp; Toll Passages in Benin">Cartes SIRAT Pay &amp; Passages Péage au Bénin</h3>
+            <p class="i18n"
+              data-fr="Équipez vos véhicules ou bus scolaires avec une carte SIRAT Pay dédiée et maîtrisez vos coûts de passage sur les postes modernes au Bénin."
+              data-en="Equip your commercial vehicles or school buses with a dedicated SIRAT Pay card and keep full control over toll plaza costs in Benin.">
+              Équipez vos véhicules ou bus scolaires avec une carte SIRAT Pay dédiée et maîtrisez vos coûts de passage sur les postes modernes au Bénin.
+            </p>
+            <ul class="stack-list-items">
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Carte SIRAT Pay à 2 500 FCFA (paiement unique, délivrance en 14 jours ouvrables)" data-en="SIRAT Pay card at 2,500 FCFA (one-time payment, delivered in 14 business days)">Carte SIRAT Pay à 2 500 FCFA (paiement unique, délivrance en 14 jours ouvrables)</span></li>
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Tarification claire : péage réel du poste + 100 FCFA / passage" data-en="Clear pricing: actual toll tariff + 100 FCFA / passage">Tarification claire : péage réel du poste + 100 FCFA / passage</span></li>
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Option Pack 20 passages à 8 000 FCFA pour vos trajets fréquents" data-en="20-passage pack option at 8,000 FCFA for frequent routes">Option Pack 20 passages à 8 000 FCFA pour vos trajets fréquents</span></li>
+            </ul>
+            <button type="button" class="btn-primary" onclick="openQuoteModal('sirat_ride')">
+              <span class="i18n" data-fr="Activer SIRAT Pay" data-en="Activate SIRAT Pay">Activer SIRAT Pay</span>
+            </button>
+          </div>
+
+          <div class="stack-pricing-box">
+            <span class="stack-price-sub i18n" data-fr="À LA CARTE OU EN PACK" data-en="PER PASSAGE OR PACK">À LA CARTE OU EN PACK</span>
+            <div class="stack-price-main i18n" data-fr="Réel + 100 FCFA" data-en="Actual + 100 FCFA">Réel + 100 FCFA</div>
+            <span style="font-size:0.84rem;color:var(--charcoal-soft);" class="i18n" data-fr="par passage enregistré sur le poste" data-en="per recorded toll passage">par passage enregistré sur le poste</span>
+
+            <div class="stack-mini-grid">
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Carte SIRAT Pay (unique)" data-en="SIRAT Pay card (one-time)">Carte SIRAT Pay (unique)</span>
+                <strong>2 500 FCFA</strong>
+              </div>
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Pack 20 passages" data-en="20-passage pack">Pack 20 passages</span>
+                <strong>8 000 FCFA</strong>
+              </div>
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Délai de délivrance" data-en="Delivery time">Délai de délivrance</span>
+                <strong class="i18n" data-fr="14 j. ouvrables" data-en="14 bus. days">14 j. ouvrables</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stacking Card 2 : EasyPay&Tech Ride -->
+        <article class="stack-card is-moss" style="--stack-index: 1;">
+          <div>
+            <div class="stack-badge-row">
+              <span class="stack-index-pill">02 • RIDE</span>
+              <span class="stack-type-pill i18n" data-fr="Gestion Véhicule &amp; Partenaires" data-en="Vehicle &amp; Partner Tracking">Gestion Véhicule &amp; Partenaires</span>
+            </div>
+            <h3 class="i18n" data-fr="EasyPay&amp;Tech Ride : Suivi Véhicule &amp; Conformité" data-en="EasyPay&amp;Tech Ride: Vehicle &amp; Compliance Tracking">EasyPay&amp;Tech Ride : Suivi Véhicule &amp; Conformité</h3>
+            <p class="i18n"
+              data-fr="Centralisez le suivi de chaque véhicule : coordination des rechargements SIRAT Pay, rappels d'échéances et mise en relation pour vos démarches réglementaires via nos partenaires."
+              data-en="Centralize tracking for every vehicle: SIRAT Pay top-up coordination, deadline alerts, and regulatory renewals via our trusted partners.">
+              Centralisez le suivi de chaque véhicule : coordination des rechargements SIRAT Pay, rappels d'échéances et mise en relation pour vos démarches réglementaires via nos partenaires.
+            </p>
+            <ul class="stack-list-items">
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Abonnement mensuel simple : 2 000 FCFA / mois / véhicule" data-en="Simple monthly subscription: 2,000 FCFA / month / vehicle">Abonnement mensuel simple : 2 000 FCFA / mois / véhicule</span></li>
+              <li><span class="chk">✓</span><span class="i18n" data-fr="TVM, assurance et visite technique suivies et facilitées via nos partenaires" data-en="Road tax (TVM), insurance, and inspection tracked &amp; facilitated via partners">TVM, assurance et visite technique suivies et facilitées via nos partenaires</span></li>
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Alertes anticipées WhatsApp avant expiration pour éviter les immobilisations" data-en="Proactive WhatsApp alerts ahead of expiration to prevent downtime">Alertes anticipées WhatsApp avant expiration pour éviter les immobilisations</span></li>
+            </ul>
+            <button type="button" class="btn-primary" onclick="openQuoteModal('sirat_ride')">
+              <span class="i18n" data-fr="Démarrer Ride (2 000 F)" data-en="Start Ride (2,000 F)">Démarrer Ride (2 000 F)</span>
+            </button>
+          </div>
+
+          <div class="stack-pricing-box">
+            <span class="stack-price-sub i18n" data-fr="ABONNEMENT VÉHICULE" data-en="VEHICLE SUBSCRIPTION">ABONNEMENT VÉHICULE</span>
+            <div class="stack-price-main">2 000 FCFA</div>
+            <span style="font-size:0.84rem;color:rgba(242,240,233,0.75);" class="i18n" data-fr="par mois et par véhicule" data-en="per month and per vehicle">par mois et par véhicule</span>
+
+            <div class="stack-mini-grid">
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="TVM &amp; Visite technique" data-en="TVM &amp; Technical inspection">TVM &amp; Visite technique</span>
+                <strong class="i18n" data-fr="Via partenaires" data-en="Via partners">Via partenaires</strong>
+              </div>
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Assurance véhicule" data-en="Vehicle insurance">Assurance véhicule</span>
+                <strong class="i18n" data-fr="Via partenaires" data-en="Via partners">Via partenaires</strong>
+              </div>
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Couverture actuelle" data-en="Current coverage">Couverture actuelle</span>
+                <strong class="i18n" data-fr="Bénin (Vision UEMOA)" data-en="Benin (UEMOA Vision)">Bénin (Vision UEMOA)</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stacking Card 3 : EasyPay&Tech School -->
+        <article class="stack-card is-elevated" style="--stack-index: 2;">
+          <div>
+            <div class="stack-badge-row">
+              <span class="stack-index-pill">03 • SCHOOL</span>
+              <span class="stack-type-pill i18n" data-fr="Écoles Privées au Bénin" data-en="Private Schools in Benin">Écoles Privées au Bénin</span>
+            </div>
+            <h3 class="i18n" data-fr="Suivi &amp; Encaissement des Frais de Scolarité" data-en="Private School Tuition Collection &amp; Tracking">Suivi &amp; Encaissement des Frais de Scolarité</h3>
+            <p class="i18n"
+              data-fr="Offrez aux parents un paiement fluide par Mobile Money versé directement sur le compte officiel de l'école — sans aucun transit par un compte personnel — et suivez les espèces au même endroit."
+              data-en="Give parents seamless Mobile Money payments settled straight to your school's official account — with zero personal account transit — while logging cash receipts in one place.">
+              Offrez aux parents un paiement fluide par Mobile Money versé directement sur le compte officiel de l'école — sans aucun transit par un compte personnel — et suivez les espèces au même endroit.
+            </p>
+            <ul class="stack-list-items">
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Suivi par élève, par classe et par tranche avec relances courtoises automatisées" data-en="Student, class, and installment ledger with polite automated parent reminders">Suivi par élève, par classe et par tranche avec relances courtoises automatisées</span></li>
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Encaissement direct compte établissement + enregistrement des paiements espèces" data-en="Direct settlement to school account + administrative cash logging">Encaissement direct compte établissement + enregistrement des paiements espèces</span></li>
+              <li><span class="chk">✓</span><span class="i18n" data-fr="Option cartes SIRAT Pay à 2 500 FCFA pour les bus de ramassage scolaire" data-en="Optional SIRAT Pay cards at 2,500 FCFA for school transport buses">Option cartes SIRAT Pay à 2 500 FCFA pour les bus de ramassage scolaire</span></li>
+            </ul>
+            <button type="button" class="btn-primary btn-moss" onclick="openQuoteModal('school')">
+              <span class="i18n" data-fr="Demander un devis École" data-en="Request a School Quote">Demander un devis École</span>
+            </button>
+          </div>
+
+          <div class="stack-pricing-box">
+            <span class="stack-price-sub i18n" data-fr="FORFAIT ÉTABLISSEMENT" data-en="INSTITUTION PLAN">FORFAIT ÉTABLISSEMENT</span>
+            <div class="stack-price-main">20 000 FCFA</div>
+            <span style="font-size:0.84rem;color:var(--charcoal-soft);" class="i18n" data-fr="par mois / école privée" data-en="per month / private school">par mois / école privée</span>
+
+            <div class="stack-mini-grid">
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Transit compte perso" data-en="Personal account transit">Transit compte perso</span>
+                <strong style="color:var(--moss);" class="i18n" data-fr="AUCUN (0%)" data-en="NONE (0%)">AUCUN (0%)</strong>
+              </div>
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Opérateurs Mobile Money" data-en="Mobile Money">Opérateurs Mobile Money</span>
+                <strong>MTN • Moov • Celtiis</strong>
+              </div>
+              <div class="stack-mini-row">
+                <span class="i18n" data-fr="Option bus scolaire" data-en="School bus option">Option bus scolaire</span>
+                <strong>SIRAT Pay 2 500 F</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       IMPROVEMENT #3 : SECTION PROTOCOLE / PARCOURS (Sticky adaptatif sur 1 seul 100vh)
+       ========================================================= -->
+  <section class="protocol-section" id="protocole" aria-label="Protocole et Parcours">
+    <div class="protocol-sticky-frame">
+      <div class="container">
+        <div class="protocol-layout">
+          <div class="protocol-left">
+            <span class="section-kicker i18n" data-fr="Protocole / Parcours" data-en="Protocol / Journey">Protocole / Parcours</span>
+            <h2 class="i18n" data-fr="Prise en main rapide et paiement sécurisé en 3 étapes" data-en="Fast onboarding and secure payment in 3 clear steps">Prise en main rapide et paiement sécurisé en 3 étapes</h2>
+            <p class="i18n"
+              data-fr="Cliquez sur chaque étape ou parcourez le parcours sur un seul écran : aucun défilement interminable."
+              data-en="Select each step to preview the flow inside a single compact viewport — zero endless scrolling.">
+              Cliquez sur chaque étape ou parcourez le parcours sur un seul écran : aucun défilement interminable.
+            </p>
+
+            <div class="protocol-steps" role="tablist" aria-label="Étapes du protocole">
+              <button type="button" class="protocol-step-btn active" data-step="0" onclick="selectProtocolStep(0)">
+                <div class="protocol-num">01</div>
+                <div>
+                  <strong class="i18n" data-fr="Prise en main &amp; Identification" data-en="Onboarding &amp; Setup">Prise en main &amp; Identification</strong>
+                  <span class="i18n" data-fr="Transmission de vos plaques (SIRAT Pay / Ride) ou configuration des tranches de scolarité." data-en="Submit license plates (SIRAT Pay / Ride) or set up school tuition installments.">Transmission de vos plaques (SIRAT Pay / Ride) ou configuration des tranches de scolarité.</span>
+                </div>
+              </button>
+
+              <button type="button" class="protocol-step-btn" data-step="1" onclick="selectProtocolStep(1)">
+                <div class="protocol-num">02</div>
+                <div>
+                  <strong class="i18n" data-fr="Paiement sécurisé direct" data-en="Direct Secure Payment">Paiement sécurisé direct</strong>
+                  <span class="i18n" data-fr="Mobile Money versé directement sur le compte de l'école ou achat de carte / pack SIRAT Pay." data-en="Mobile Money settled directly to the school account or SIRAT Pay card / passage pack.">Mobile Money versé directement sur le compte de l'école ou achat de carte / pack SIRAT Pay.</span>
+                </div>
+              </button>
+
+              <button type="button" class="protocol-step-btn" data-step="2" onclick="selectProtocolStep(2)">
+                <div class="protocol-num">03</div>
+                <div>
+                  <strong class="i18n" data-fr="Suivi continu &amp; Partenaires" data-en="Continuous Tracking &amp; Partners">Suivi continu &amp; Partenaires</strong>
+                  <span class="i18n" data-fr="Reçus certifiés, relances parents, rappels TVM / assurance / visite technique via nos partenaires." data-en="Certified receipts, parent reminders, and TVM / insurance / inspection alerts via partners.">Reçus certifiés, relances parents, rappels TVM / assurance / visite technique via nos partenaires.</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Adaptive Live Protocol Card -->
+          <div class="protocol-stage-card" id="protocol-stage-card">
+            <div class="protocol-stage-top">
+              <span class="protocol-stage-badge" id="proto-badge">ÉTAPE 01 / 03</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--charcoal-muted);" id="proto-meta">BÉNIN • COTONOU</span>
+            </div>
+            <div class="protocol-progress-bar">
+              <div class="protocol-progress-fill" id="proto-progress"></div>
+            </div>
+            <h3 id="proto-title">Enregistrement guidé en moins de 48h</h3>
+            <p id="proto-desc">Envoyez vos plaques d'immatriculation (Ride) ou la grille tarifaire de votre établissement privé (School) via notre formulaire ou WhatsApp.</p>
+            <ul class="protocol-bullets" id="proto-bullets">
+              <li><span class="dot-ok"></span><span>Carte SIRAT Pay : 2 500 FCFA (délivrance 14 jours ouvrables)</span></li>
+              <li><span class="dot-ok"></span><span>Paramétrage des classes, tranches et bus scolaires</span></li>
+              <li><span class="dot-ok"></span><span>Interlocuteur terrain basé à Cotonou</span></li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="openQuoteModal('sirat_ride')">
+                <span class="i18n" data-fr="Démarrer maintenant" data-en="Get started now">Démarrer maintenant</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1224,8 +2173,70 @@
     </div>
   </section>
 
-  <!-- Universe Switcher -->
-  <section class="switcher-band" aria-label="Sélection de branche">
+  <!-- =========================================================
+       IMPROVEMENT #4 : CARTE « PAIEMENT & SUIVI CERTIFIÉ »
+       ========================================================= -->
+  <section class="certified-section" id="certifie">
+    <div class="container">
+      <div class="certified-card reveal">
+        <div class="certified-rays" aria-hidden="true"></div>
+
+        <div class="certified-content">
+          <div class="certified-pill">
+            <span class="ok-dot" aria-hidden="true"></span>
+            <span class="i18n"
+              data-fr="Encaissement sécurisé • Sans transit par un compte personnel"
+              data-en="Secured collection • Zero transit through any personal account">
+              Encaissement sécurisé • Sans transit par un compte personnel
+            </span>
+          </div>
+
+          <h3 class="i18n" data-fr="Paiement &amp; Suivi Certifié EasyPay&amp;Tech" data-en="EasyPay&amp;Tech Certified Payment &amp; Tracking">Paiement &amp; Suivi Certifié EasyPay&amp;Tech</h3>
+          <p class="i18n"
+            data-fr="Que ce soit pour les frais de scolarité d'une école privée ou pour l'activation de vos cartes SIRAT Pay au Bénin, chaque opération génère une trace horodatée et un routage transparent vers le compte officiel concerné."
+            data-en="Whether for private school tuition fees or SIRAT Pay card activation in Benin, every operation generates a timestamped trail routed transparently to the official destination account.">
+            Que ce soit pour les frais de scolarité d'une école privée ou pour l'activation de vos cartes SIRAT Pay au Bénin, chaque opération génère une trace horodatée et un routage transparent vers le compte officiel concerné.
+          </p>
+
+          <button type="button" class="btn-primary" onclick="openQuoteModal('school')">
+            <span class="i18n" data-fr="Demander un devis certifié" data-en="Request a certified quote">Demander un devis certifié</span>
+          </button>
+        </div>
+
+        <div class="certified-halo">
+          <div class="seal-orbit" aria-hidden="true">
+            <div class="seal-ring-outer"></div>
+            <div class="seal-ring"></div>
+            <div class="seal-core">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+          </div>
+
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:10px;text-align:center;" class="i18n"
+            data-fr="Circuit Direct Vérifié"
+            data-en="Verified Direct Routing">
+            Circuit Direct Vérifié
+          </div>
+
+          <div class="flow-chain">
+            <div class="flow-node i18n" data-fr="Parent / Flotte" data-en="Parent / Fleet">Parent / Flotte</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node i18n" data-fr="Passerelle Agréée" data-en="Official Gateway">Passerelle Agréée</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node target i18n" data-fr="Compte École / SIRAT" data-en="School / SIRAT Acct">Compte École / SIRAT</div>
+          </div>
+
+          <div class="certified-meta">
+            <span class="i18n" data-fr="TRANSIT PERSO : 0%" data-en="PERSONAL TRANSIT: 0%">TRANSIT PERSO : 0%</span>
+            <span class="i18n" data-fr="STATUT : CERTIFIÉ" data-en="STATUS: CERTIFIED">STATUT : CERTIFIÉ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Universe Switcher (Branches Ride & School Details + FAQ) -->
+  <section class="switcher-band" id="branches" aria-label="Sélection de branche">
     <div class="container">
       <div class="universe-tabs" role="tablist" aria-label="Branches EasyPay&Tech">
         <button class="tab-btn active"
@@ -1239,7 +2250,7 @@
           </div>
           <div>
             <span class="tab-title">EasyPay&amp;Tech Ride</span>
-            <span class="tab-desc i18n" data-fr="Transport, flottes &amp; cartes SIRAT Pay • 2 000 FCFA/mois" data-en="Transport, fleets &amp; SIRAT Pay cards • 2,000 FCFA/month">Transport, flottes &amp; cartes SIRAT Pay • 2 000 FCFA/mois</span>
+            <span class="tab-desc i18n" data-fr="SIRAT Pay &amp; gestion véhicule • 2 000 FCFA/mois" data-en="SIRAT Pay &amp; vehicle tracking • 2,000 FCFA/month">SIRAT Pay &amp; gestion véhicule • 2 000 FCFA/mois</span>
           </div>
         </button>
 
@@ -1254,277 +2265,89 @@
           </div>
           <div>
             <span class="tab-title">EasyPay&amp;Tech School</span>
-            <span class="tab-desc i18n" data-fr="Écoles, universités &amp; frais • 20 000 FCFA/mois" data-en="Schools, universities &amp; tuition • 20,000 FCFA/month">Écoles, universités &amp; frais • 20 000 FCFA/mois</span>
+            <span class="tab-desc i18n" data-fr="Écoles privées &amp; scolarité • 20 000 FCFA/mois" data-en="Private schools &amp; tuition • 20,000 FCFA/month">Écoles privées &amp; scolarité • 20 000 FCFA/mois</span>
           </div>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- =========================================================
-       BRANCHE 1 : EASYPAY&TECH RIDE
-       ========================================================= -->
+  <!-- BRANCHE 1 : RIDE -->
   <main id="pane-ride" class="universe-pane active" role="tabpanel" aria-labelledby="tab-btn-ride">
-
-    <!-- Overview & 3 Steps ("Comment ça marche") -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker i18n" data-fr="Branche Transport &amp; Flottes" data-en="Transport &amp; Fleet Branch">Branche Transport &amp; Flottes</span>
-          <h2 class="i18n"
-            data-fr="Fluidifiez et sécurisez vos opérations de transport."
-            data-en="Streamline and secure your transport operations.">
-            Fluidifiez et sécurisez vos opérations de transport.
-          </h2>
-          <p class="i18n"
-            data-fr="Suivi et rechargement de vos cartes SIRAT Pay (péage et pesage), rappels et suivi centralisé de la TVM, de la visite technique et de l'assurance."
-            data-en="Tracking and top-up of your SIRAT Pay cards (tolls &amp; weighbridges), automated reminders and centralized tracking for vehicle tax (TVM), technical inspection, and insurance.">
-            Suivi et rechargement de vos cartes SIRAT Pay (péage et pesage), rappels et suivi centralisé de la TVM, de la visite technique et de l'assurance.
-          </p>
-        </div>
-
-        <div class="section-head reveal" style="margin-bottom: 26px;">
-          <h3 class="i18n" style="font-size: 1.55rem;" data-fr="Comment ça marche ?" data-en="How does it work?">Comment ça marche ?</h3>
-        </div>
-
-        <div class="steps-grid">
-          <!-- ÉTAPE 1 — TEXTE EXACT OBLIGATOIRE -->
-          <article class="step-card reveal">
-            <div class="step-num">01</div>
-            <h3 class="i18n"
-              data-fr="Enregistrement de vos plaques &amp; carte SIRAT Pay"
-              data-en="License plate &amp; SIRAT Pay card onboarding">
-              Enregistrement de vos plaques &amp; carte SIRAT Pay
-            </h3>
-            <p class="i18n"
-              data-fr="Vous nous transmettez la liste de vos plaques d'immatriculation et réglez 2 500 FCFA pour votre carte SIRAT Pay (payable une seule fois) afin d'activer la prise en charge."
-              data-en="Submit your license plate numbers and pay 2,500 FCFA for your SIRAT Pay card (one-time payment) to activate onboarding and support.">
-              Vous nous transmettez la liste de vos plaques d'immatriculation et réglez 2 500 FCFA pour votre carte SIRAT Pay (payable une seule fois) afin d'activer la prise en charge.
-            </p>
-            <span class="step-pill i18n" data-fr="Délivrance : 14 jours ouvrables" data-en="Delivery: 14 business days">Délivrance : 14 jours ouvrables</span>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-num">02</div>
-            <h3 class="i18n"
-              data-fr="Suivi centralisé des échéances et rappels"
-              data-en="Centralized deadline tracking &amp; alerts">
-              Suivi centralisé des échéances et rappels
-            </h3>
-            <p class="i18n"
-              data-fr="Recevez des alertes anticipées sur WhatsApp avant chaque expiration de TVM, visite technique et assurance afin d'éviter toute immobilisation sur les corridors."
-              data-en="Receive proactive WhatsApp alerts before TVM, technical inspection, and insurance expirations to avoid corridor downtime and fines.">
-              Recevez des alertes anticipées sur WhatsApp avant chaque expiration de TVM, visite technique et assurance afin d'éviter toute immobilisation sur les corridors.
-            </p>
-            <span class="step-pill i18n" data-fr="Conformité continue" data-en="Continuous compliance">Conformité continue</span>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-num">03</div>
-            <h3 class="i18n"
-              data-fr="Tableau de bord unique (en développement, pilote)"
-              data-en="Unified dashboard (in development, pilot)">
-              Tableau de bord unique (en développement, pilote)
-            </h3>
-            <p class="i18n"
-              data-fr="Consultez l'historique de rechargement des cartes SIRAT Pay, les passages corridor et l'état réglementaire complet de votre parc sur une interface dédiée."
-              data-en="Review SIRAT Pay top-up history, corridor toll logs, and complete statutory compliance across your fleet in one dedicated interface.">
-              Consultez l'historique de rechargement des cartes SIRAT Pay, les passages corridor et l'état réglementaire complet de votre parc sur une interface dédiée.
-            </p>
-            <span class="step-pill pilot i18n" data-fr="Déploiement pilote" data-en="Pilot rollout">Déploiement pilote</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ride Pricing & Mandatory Regulatory Notice -->
-    <section class="section section-elevated">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker i18n" data-fr="Clarté Tarifaire &amp; Conformité Bénin" data-en="Pricing Clarity &amp; Benin Compliance">Clarté Tarifaire &amp; Conformité Bénin</span>
-          <h2 class="i18n" data-fr="Un tarif clair par véhicule, zéro surprise" data-en="Clear per-vehicle pricing, zero surprises">Un tarif clair par véhicule, zéro surprise</h2>
-        </div>
-
-        <div class="pricing-layout">
-          <div class="pricing-card reveal">
-            <div>
-              <span class="pricing-badge i18n" data-fr="Offre Ride • Phase Pilote" data-en="Ride Offer • Pilot Phase">Offre Ride • Phase Pilote</span>
-              <h3 class="i18n" data-fr="Abonnement Suivi &amp; Flotte" data-en="Fleet Tracking Subscription">Abonnement Suivi &amp; Flotte</h3>
-              <div class="price-figure">
-                2 000 FCFA <span class="price-unit i18n" data-fr="/ mois / véhicule" data-en="/ month / vehicle">/ mois / véhicule</span>
-              </div>
-
-              <ul class="price-features">
-                <li>
-                  <span class="chk">✓</span>
-                  <span class="i18n" data-fr="Suivi et coordination des rechargements de cartes SIRAT Pay" data-en="Tracking and coordination of SIRAT Pay card top-ups">Suivi et coordination des rechargements de cartes SIRAT Pay</span>
-                </li>
-                <li>
-                  <span class="chk">✓</span>
-                  <span class="i18n" data-fr="Rappels automatisés d'échéances : TVM, visite technique, assurance" data-en="Automated statutory reminders: TVM, inspection, insurance">Rappels automatisés d'échéances : TVM, visite technique, assurance</span>
-                </li>
-                <li>
-                  <span class="chk">✓</span>
-                  <span class="i18n" data-fr="Accompagnement direct sur WhatsApp avec conseiller dédié" data-en="Direct WhatsApp support with your dedicated advisor">Accompagnement direct sur WhatsApp avec conseiller dédié</span>
-                </li>
-              </ul>
-            </div>
-
-            <a href="https://wa.me/2290190080593"
-               class="btn-wa dynamic-wa"
-               data-cta-type="ride"
-               data-msg-fr="Bonjour, je souhaite demander un test pilote EasyPay&amp;Tech Ride (2 000 FCFA/mois + carte SIRAT Pay à 2 500 FCFA)."
-               data-msg-en="Hello, I would like to request an EasyPay&amp;Tech Ride pilot test (2,000 FCFA/month + SIRAT Pay card at 2,500 FCFA)."
-               target="_blank"
-               rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-              <span class="i18n" data-fr="Demander un test pilote" data-en="Request a pilot test">Demander un test pilote</span>
-            </a>
-          </div>
-
-          <div class="compliance-card reveal">
-            <div>
-              <div class="sirat-highlight">
-                <span class="tag i18n" data-fr="Carte de Télépéage" data-en="Electronic Toll Card">Carte de Télépéage</span>
-                <h4 class="i18n"
-                  data-fr="Carte SIRAT Pay : 2 500 FCFA / carte"
-                  data-en="SIRAT Pay Card: 2,500 FCFA / card">
-                  Carte SIRAT Pay : 2 500 FCFA / carte
-                </h4>
-                <p class="i18n"
-                  data-fr="Payable une seule fois à l'activation et délivrée en 14 jours ouvrables après transmission de vos plaques d'immatriculation."
-                  data-en="One-time payment at activation, delivered within 14 business days after submitting your license plate numbers.">
-                  Payable une seule fois à l'activation et délivrée en 14 jours ouvrables après transmission de vos plaques d'immatriculation.
-                </p>
-              </div>
-
-              <!-- NOTE RÉGLEMENTAIRE EXACTE -->
-              <div class="regulatory-box i18n"
-                data-fr="Note réglementaire : Le péage est payé au prix réel appliqué par le gestionnaire des corridors. Les cartes SIRAT Pay sont facturées simplement à 2 500 FCFA / carte et délivrées en 14 jours ouvrables."
-                data-en="Regulatory note: Tolls are paid at the actual rate applied by the corridor operator. SIRAT Pay cards are billed simply at 2,500 FCFA / card and delivered within 14 business days.">
-                Note réglementaire : Le péage est payé au prix réel appliqué par le gestionnaire des corridors. Les cartes SIRAT Pay sont facturées simplement à 2 500 FCFA / carte et délivrées en 14 jours ouvrables.
-              </div>
-            </div>
-
-            <div style="margin-top: 20px; display: grid; gap: 12px;">
-              <a href="https://wa.me/2290190080593"
-                 class="btn-wa btn-moss dynamic-wa"
-                 data-cta-type="sirat"
-                 data-msg-fr="Bonjour, je souhaite commander ma carte SIRAT Pay (2 500 FCFA / carte, payable une seule fois, délivrée en 14 jours ouvrables)."
-                 data-msg-en="Hello, I would like to order my SIRAT Pay card (2,500 FCFA / card, one-time payment, delivered within 14 business days)."
-                 target="_blank"
-                 rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-                <span class="i18n" data-fr="Commander carte SIRAT Pay" data-en="Order SIRAT Pay card">Commander carte SIRAT Pay</span>
-              </a>
-              <span style="font-size: 0.82rem; color: var(--charcoal-muted);" class="i18n"
-                data-fr="Phase pilote sans engagement longue durée — testez sur 1 ou plusieurs véhicules."
-                data-en="Pilot phase with no long-term lock-in — test with 1 or multiple vehicles.">
-                Phase pilote sans engagement longue durée — testez sur 1 ou plusieurs véhicules.
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest Pilots Block (Ride) -->
     <section class="section">
       <div class="container">
         <div class="pilot-panel reveal">
-          <span class="section-kicker i18n" data-fr="Programme Pilote Terrain" data-en="Field Pilot Program">Programme Pilote Terrain</span>
-          <h3 class="i18n" data-fr="Rejoignez les premiers transporteurs pilotes" data-en="Join our early pilot fleet operators">Rejoignez les premiers transporteurs pilotes</h3>
+          <span class="section-kicker i18n" data-fr="Opérations Bénin • Programme Pilote Ride" data-en="Benin Operations • Ride Pilot Program">Opérations Bénin • Programme Pilote Ride</span>
+          <h3 class="i18n" data-fr="Rejoignez les premiers transporteurs pilotes au Bénin" data-en="Join our early pilot vehicle operators in Benin">Rejoignez les premiers transporteurs pilotes au Bénin</h3>
           <p class="i18n"
-            data-fr="Nous accompagnons nos premiers partenaires transporteurs à Cotonou et sur les corridors du Bénin avec un suivi direct et transparent, sans promesses exagérées."
-            data-en="We work directly with early transport partners in Cotonou and across Benin corridors through hands-on, transparent operational support.">
-            Nous accompagnons nos premiers partenaires transporteurs à Cotonou et sur les corridors du Bénin avec un suivi direct et transparent, sans promesses exagérées.
+            data-fr="Nous accompagnons les gestionnaires de véhicules à Cotonou et sur les axes béninois avec un suivi clair — et portons une vision d'extension vers la zone UEMOA / CEMAC."
+            data-en="We support vehicle operators in Cotonou and across Benin corridors with transparent service — with an expansion vision toward UEMOA / CEMAC.">
+            Nous accompagnons les gestionnaires de véhicules à Cotonou et sur les axes béninois avec un suivi clair — et portons une vision d'extension vers la zone UEMOA / CEMAC.
           </p>
 
           <div class="pilot-pillars">
             <div class="pillar">
-              <strong class="i18n" data-fr="Interlocuteur local" data-en="Local support">Interlocuteur local</strong>
-              <span class="i18n" data-fr="Suivi direct depuis Cotonou pour vos cartes et plaques." data-en="Direct local assistance from Cotonou for your cards and plates.">Suivi direct depuis Cotonou pour vos cartes et plaques.</span>
+              <strong class="i18n" data-fr="SIRAT Pay transparent" data-en="Transparent SIRAT Pay">SIRAT Pay transparent</strong>
+              <span class="i18n" data-fr="Carte à 2 500 FCFA (14 j. ouvrables), péage réel + 100 FCFA/passage ou pack 20 passages à 8 000 FCFA." data-en="2,500 FCFA card (14 bus. days), actual toll + 100 FCFA/passage or 20-passage pack at 8,000 FCFA.">Carte à 2 500 FCFA (14 j. ouvrables), péage réel + 100 FCFA/passage ou pack 20 passages à 8 000 FCFA.</span>
             </div>
             <div class="pillar">
-              <strong class="i18n" data-fr="Tarif pilote maintenu" data-en="Locked pilot rate">Tarif pilote maintenu</strong>
-              <span class="i18n" data-fr="2 000 FCFA / mois / véhicule pour les premiers inscrits." data-en="2,000 FCFA / month / vehicle for early adopters.">2 000 FCFA / mois / véhicule pour les premiers inscrits.</span>
+              <strong class="i18n" data-fr="Abonnement 2 000 FCFA/mois" data-en="2,000 FCFA/month plan">Abonnement 2 000 FCFA/mois</strong>
+              <span class="i18n" data-fr="Suivi par véhicule, coordination des rechargements et assistance directe depuis Cotonou." data-en="Per-vehicle tracking, top-up coordination, and direct local support from Cotonou.">Suivi par véhicule, coordination des rechargements et assistance directe depuis Cotonou.</span>
             </div>
             <div class="pillar">
-              <strong class="i18n" data-fr="Zéro majoration péage" data-en="Zero toll markup">Zéro majoration péage</strong>
-              <span class="i18n" data-fr="Péages réglés au tarif officiel du gestionnaire." data-en="Tolls settled at official corridor operator rates.">Péages réglés au tarif officiel du gestionnaire.</span>
+              <strong class="i18n" data-fr="Partenaires TVM &amp; Visite" data-en="TVM &amp; Inspection Partners">Partenaires TVM &amp; Visite</strong>
+              <span class="i18n" data-fr="Rappels d'échéances et facilitation TVM, assurance et visite technique via nos partenaires." data-en="Deadline alerts and facilitation for TVM, insurance, and technical inspection via partners.">Rappels d'échéances et facilitation TVM, assurance et visite technique via nos partenaires.</span>
             </div>
           </div>
 
-          <a href="https://wa.me/2290190080593"
-             class="btn-wa btn-moss dynamic-wa"
-             data-cta-type="ride"
-             data-msg-fr="Bonjour, je souhaite rejoindre les premiers pilotes EasyPay&amp;Tech Ride."
-             data-msg-en="Hello, I would like to join the early EasyPay&amp;Tech Ride pilot."
-             target="_blank"
-             rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-            <span class="i18n" data-fr="Rejoindre le pilote Ride" data-en="Join the Ride pilot">Rejoindre le pilote Ride</span>
-          </a>
+          <button type="button" class="btn-primary btn-moss" onclick="openQuoteModal('sirat_ride')">
+            <span class="i18n" data-fr="Activer SIRAT Pay / Ride" data-en="Activate SIRAT Pay / Ride">Activer SIRAT Pay / Ride</span>
+          </button>
         </div>
-
-        <div class="testimonials-placeholder" id="ride-testimonials" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- FAQ Ride -->
     <section class="section section-elevated">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">FAQ Ride</span>
-          <h2 class="i18n" data-fr="Questions fréquentes — Transport" data-en="Frequently Asked Questions — Transport">Questions fréquentes — Transport</h2>
+          <span class="section-kicker">FAQ Ride &amp; SIRAT Pay</span>
+          <h2 class="i18n" data-fr="Questions fréquentes — Mobilité" data-en="Frequently Asked Questions — Mobility">Questions fréquentes — Mobilité</h2>
         </div>
 
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Combien coûte la carte SIRAT Pay et quel est le délai ?" data-en="How much is the SIRAT Pay card and what is the delivery time?">Combien coûte la carte SIRAT Pay et quel est le délai ?</span>
+              <span class="i18n" data-fr="Quels sont les tarifs exacts de SIRAT Pay et de l'abonnement Ride ?" data-en="What are the exact prices for SIRAT Pay and the Ride subscription?">Quels sont les tarifs exacts de SIRAT Pay et de l'abonnement Ride ?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-a i18n"
-              data-fr="Les cartes SIRAT Pay sont facturées simplement à 2 500 FCFA / carte (payable une seule fois) et délivrées en 14 jours ouvrables après réception de vos plaques d'immatriculation."
-              data-en="SIRAT Pay cards are billed simply at 2,500 FCFA / card (one-time payment) and delivered within 14 business days after we receive your license plate numbers.">
-              Les cartes SIRAT Pay sont facturées simplement à 2 500 FCFA / carte (payable une seule fois) et délivrées en 14 jours ouvrables après réception de vos plaques d'immatriculation.
+              data-fr="La carte SIRAT Pay coûte 2 500 FCFA (paiement unique, délivrée en 14 jours ouvrables). Chaque passage est facturé au péage réel + 100 FCFA/passage, avec une option pack 20 passages à 8 000 FCFA. L'abonnement de suivi véhicule Ride est à 2 000 FCFA / mois / véhicule."
+              data-en="The SIRAT Pay card costs 2,500 FCFA (one-time payment, delivered in 14 business days). Each passage is billed at actual toll + 100 FCFA/passage, with an optional 20-passage pack at 8,000 FCFA. The Ride vehicle tracking plan is 2,000 FCFA / month / vehicle.">
+              La carte SIRAT Pay coûte 2 500 FCFA (paiement unique, délivrée en 14 jours ouvrables). Chaque passage est facturé au péage réel + 100 FCFA/passage, avec une option pack 20 passages à 8 000 FCFA. L'abonnement de suivi véhicule Ride est à 2 000 FCFA / mois / véhicule.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Prenez-vous une marge sur les tarifs des péages ?" data-en="Do you add any markup to toll prices?">Prenez-vous une marge sur les tarifs des péages ?</span>
+              <span class="i18n" data-fr="Comment gérez-vous la TVM, l'assurance et la visite technique ?" data-en="How do you handle TVM, insurance, and technical inspection?">Comment gérez-vous la TVM, l'assurance et la visite technique ?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-a i18n"
-              data-fr="Non. Le péage est payé au prix réel appliqué par le gestionnaire des corridors. Notre abonnement est fixé à 2 000 FCFA / mois par véhicule."
-              data-en="No. Tolls are paid at the actual rate applied by the corridor operator. Our subscription is simply 2,000 FCFA / month per vehicle.">
-              Non. Le péage est payé au prix réel appliqué par le gestionnaire des corridors. Notre abonnement est fixé à 2 000 FCFA / mois par véhicule.
+              data-fr="Nous suivons vos dates d'échéance, envoyons des rappels anticipés sur WhatsApp et coordonnons vos renouvellements (TVM, assurance, visite technique) via nos partenaires agréés au Bénin."
+              data-en="We track your expiry dates, send proactive WhatsApp reminders, and coordinate renewals (TVM, insurance, technical inspection) through our trusted partners in Benin.">
+              Nous suivons vos dates d'échéance, envoyons des rappels anticipés sur WhatsApp et coordonnons vos renouvellements (TVM, assurance, visite technique) via nos partenaires agréés au Bénin.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Comment fonctionnent les rappels TVM, visite technique et assurance ?" data-en="How do TVM, inspection, and insurance reminders work?">Comment fonctionnent les rappels TVM, visite technique et assurance ?</span>
+              <span class="i18n" data-fr="Le service est-il déjà actif dans toute la zone UEMOA / CEMAC ?" data-en="Is the service already live across all of UEMOA / CEMAC?">Le service est-il déjà actif dans toute la zone UEMOA / CEMAC ?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-a i18n"
-              data-fr="Une fois vos véhicules enregistrés, nous suivons vos dates d'échéance et vous recevez des rappels anticipés sur WhatsApp avant expiration pour rester en règle."
-              data-en="Once your vehicles are registered, we track expiry dates and send proactive WhatsApp alerts ahead of deadlines so your fleet stays compliant.">
-              Une fois vos véhicules enregistrés, nous suivons vos dates d'échéance et vous recevez des rappels anticipés sur WhatsApp avant expiration pour rester en règle.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Puis-je démarrer avec un seul véhicule en phase pilote ?" data-en="Can I start with just one vehicle during the pilot?">Puis-je démarrer avec un seul véhicule en phase pilote ?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a i18n"
-              data-fr="Oui, le pilote est ouvert dès 1 véhicule et sans engagement de durée longue."
-              data-en="Yes, the pilot is open starting from 1 vehicle with no long-term commitment.">
-              Oui, le pilote est ouvert dès 1 véhicule et sans engagement de durée longue.
+              data-fr="Nos opérations actuelles se concentrent exclusivement au Bénin (Cotonou et axes routiers béninois). La couverture UEMOA / CEMAC constitue notre vision de développement à moyen terme."
+              data-en="Our current operations are focused exclusively in Benin (Cotonou and Benin transport axes). UEMOA / CEMAC coverage represents our medium-term expansion vision.">
+              Nos opérations actuelles se concentrent exclusivement au Bénin (Cotonou et axes routiers béninois). La couverture UEMOA / CEMAC constitue notre vision de développement à moyen terme.
             </div>
           </div>
         </div>
@@ -1532,268 +2355,70 @@
     </section>
   </main>
 
-  <!-- =========================================================
-       BRANCHE 2 : EASYPAY&TECH SCHOOL
-       ========================================================= -->
+  <!-- BRANCHE 2 : SCHOOL -->
   <main id="pane-school" class="universe-pane" role="tabpanel" aria-labelledby="tab-btn-school">
-
-    <!-- Overview & 3 Steps -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker i18n" data-fr="Branche Écoles &amp; Universités" data-en="Schools &amp; Universities Branch">Branche Écoles &amp; Universités</span>
-          <h2 class="i18n"
-            data-fr="Digitaliser le suivi et le recouvrement de scolarité"
-            data-en="Digitize school tracking and tuition collection">
-            Digitaliser le suivi et le recouvrement de scolarité
-          </h2>
-          <p class="i18n"
-            data-fr="Recouvrement par tranches via Multi-Opérateur Mobile Money versé directement sur le compte de l'école, paiements espèces enregistrés, relances parents et suivi transparent."
-            data-en="Installment tuition collection via multi-operator Mobile Money straight to the school's account, cash logging, automated parent reminders, and transparent tracking.">
-            Recouvrement par tranches via Multi-Opérateur Mobile Money versé directement sur le compte de l'école, paiements espèces enregistrés, relances parents et suivi transparent.
-          </p>
-        </div>
-
-        <div class="section-head reveal" style="margin-bottom: 26px;">
-          <h3 class="i18n" style="font-size: 1.55rem;" data-fr="Comment ça marche ?" data-en="How does it work?">Comment ça marche ?</h3>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card reveal">
-            <div class="step-num">01</div>
-            <h3 class="i18n"
-              data-fr="Configuration des échéanciers"
-              data-en="Tuition schedule setup">
-              Configuration des échéanciers
-            </h3>
-            <p class="i18n"
-              data-fr="Paramétrez vos tranches de scolarité par classe ou filière et enregistrez vos bus scolaires si vous gérez le transport des élèves."
-              data-en="Set up tuition installments per class or faculty and register your school buses if you manage student transport.">
-              Paramétrez vos tranches de scolarité par classe ou filière et enregistrez vos bus scolaires si vous gérez le transport des élèves.
-            </p>
-            <span class="step-pill i18n" data-fr="Mise en route guidée" data-en="Guided setup">Mise en route guidée</span>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-num">02</div>
-            <h3 class="i18n"
-              data-fr="Paiement simplifié et relances"
-              data-en="Easy payments &amp; parent reminders">
-              Paiement simplifié et relances
-            </h3>
-            <p class="i18n"
-              data-fr="Les parents règlent par Mobile Money (MTN, Moov, Celtiis, Wave) ou en espèces au secrétariat. Des relances courtoises partent avant chaque échéance."
-              data-en="Parents pay via Mobile Money (MTN, Moov, Celtiis, Wave) or cash at the bursar desk. Polite reminders are sent prior to due dates.">
-              Les parents règlent par Mobile Money (MTN, Moov, Celtiis, Wave) ou en espèces au secrétariat. Des relances courtoises partent avant chaque échéance.
-            </p>
-            <span class="step-pill i18n" data-fr="Fonds directs école" data-en="Direct to school account">Fonds directs école</span>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-num">03</div>
-            <h3 class="i18n"
-              data-fr="Rapprochement comptable (en développement)"
-              data-en="Accounting reconciliation (in development)">
-              Rapprochement comptable (en développement)
-            </h3>
-            <p class="i18n"
-              data-fr="Les encaissements arrivent sur le compte officiel de l'établissement avec consolidation des reçus numériques et espèces pour simplifier la comptabilité."
-              data-en="Funds settle directly in your school's official account with unified digital and cash receipt tracking for simplified bookkeeping.">
-              Les encaissements arrivent sur le compte officiel de l'établissement avec consolidation des reçus numériques et espèces pour simplifier la comptabilité.
-            </p>
-            <span class="step-pill pilot i18n" data-fr="Fonctionnalité pilote" data-en="Pilot feature">Fonctionnalité pilote</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- School Pricing -->
-    <section class="section section-elevated">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker i18n" data-fr="Formule Établissement" data-en="Institution Plan">Formule Établissement</span>
-          <h2 class="i18n" data-fr="Forfait unique pour écoles et universités" data-en="Flat monthly plan for schools &amp; universities">Forfait unique pour écoles et universités</h2>
-        </div>
-
-        <div class="pricing-layout">
-          <div class="pricing-card reveal">
-            <div>
-              <span class="pricing-badge i18n" data-fr="Offre School • Phase Pilote" data-en="School Offer • Pilot Phase">Offre School • Phase Pilote</span>
-              <h3 class="i18n" data-fr="Abonnement EasyPay&amp;Tech School" data-en="EasyPay&amp;Tech School Subscription">Abonnement EasyPay&amp;Tech School</h3>
-              <div class="price-figure">
-                20 000 FCFA <span class="price-unit i18n" data-fr="/ mois / établissement" data-en="/ month / institution">/ mois / établissement</span>
-              </div>
-
-              <ul class="price-features">
-                <li>
-                  <span class="chk">✓</span>
-                  <span class="i18n" data-fr="Suivi transparent des échéanciers de scolarité par classe et par élève" data-en="Transparent tuition installment tracking by class and student">Suivi transparent des échéanciers de scolarité par classe et par élève</span>
-                </li>
-                <li>
-                  <span class="chk">✓</span>
-                  <span class="i18n" data-fr="Encaissement Mobile Money multi-opérateurs versé directement à l'école" data-en="Multi-operator Mobile Money collection settled directly to the school">Encaissement Mobile Money multi-opérateurs versé directement à l'école</span>
-                </li>
-                <li>
-                  <span class="chk">✓</span>
-                  <span class="i18n" data-fr="Enregistrement des paiements espèces et relances parents automatisées" data-en="Cash receipt logging and automated parent reminders">Enregistrement des paiements espèces et relances parents automatisées</span>
-                </li>
-              </ul>
-            </div>
-
-            <a href="https://wa.me/2290190080593"
-               class="btn-wa dynamic-wa"
-               data-cta-type="school"
-               data-msg-fr="Bonjour, je souhaite demander un test pilote EasyPay&amp;Tech School — 20 000 FCFA/mois."
-               data-msg-en="Hello, I would like to request an EasyPay&amp;Tech School pilot test — 20,000 FCFA/month."
-               target="_blank"
-               rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-              <span class="i18n" data-fr="Demander un test pilote" data-en="Request a pilot test">Demander un test pilote</span>
-            </a>
-          </div>
-
-          <div class="compliance-card reveal">
-            <div>
-              <div class="sirat-highlight">
-                <span class="tag i18n" data-fr="Bus Scolaires &amp; Corridors" data-en="School Buses &amp; Corridors">Bus Scolaires &amp; Corridors</span>
-                <h4 class="i18n"
-                  data-fr="Carte SIRAT Pay : 2 500 FCFA / carte"
-                  data-en="SIRAT Pay Card: 2,500 FCFA / card">
-                  Carte SIRAT Pay : 2 500 FCFA / carte
-                </h4>
-                <p class="i18n"
-                  data-fr="Si vos bus scolaires empruntent des postes à péage, chaque carte SIRAT Pay est facturée une seule fois à 2 500 FCFA et délivrée en 14 jours ouvrables."
-                  data-en="If your school buses use toll corridors, each SIRAT Pay card is billed once at 2,500 FCFA and delivered within 14 business days.">
-                  Si vos bus scolaires empruntent des postes à péage, chaque carte SIRAT Pay est facturée une seule fois à 2 500 FCFA et délivrée en 14 jours ouvrables.
-                </p>
-              </div>
-
-              <div class="regulatory-box i18n"
-                data-fr="Note réglementaire : Le péage est payé au prix réel appliqué par le gestionnaire des corridors. Les cartes SIRAT Pay sont facturées simplement à 2 500 FCFA / carte et délivrées en 14 jours ouvrables."
-                data-en="Regulatory note: Tolls are paid at the actual rate applied by the corridor operator. SIRAT Pay cards are billed simply at 2,500 FCFA / card and delivered within 14 business days.">
-                Note réglementaire : Le péage est payé au prix réel appliqué par le gestionnaire des corridors. Les cartes SIRAT Pay sont facturées simplement à 2 500 FCFA / carte et délivrées en 14 jours ouvrables.
-              </div>
-            </div>
-
-            <div style="margin-top: 20px; display: grid; gap: 12px;">
-              <a href="https://wa.me/2290190080593"
-                 class="btn-wa btn-moss dynamic-wa"
-                 data-cta-type="sirat"
-                 data-msg-fr="Bonjour, je souhaite commander des cartes SIRAT Pay pour nos bus scolaires (2 500 FCFA / carte, délivrées en 14 jours ouvrables)."
-                 data-msg-en="Hello, I would like to order SIRAT Pay cards for our school buses (2,500 FCFA / card, delivered within 14 business days)."
-                 target="_blank"
-                 rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-                <span class="i18n" data-fr="Commander cartes SIRAT Pay bus" data-en="Order bus SIRAT Pay cards">Commander cartes SIRAT Pay bus</span>
-              </a>
-              <span style="font-size: 0.82rem; color: var(--charcoal-muted);" class="i18n"
-                data-fr="Les fonds collectés via Mobile Money sont versés directement sur le compte de l'établissement."
-                data-en="Mobile Money collections settle directly into your school's official account.">
-                Les fonds collectés via Mobile Money sont versés directement sur le compte de l'établissement.
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest Pilots Block (School) -->
     <section class="section">
       <div class="container">
         <div class="pilot-panel reveal">
-          <span class="section-kicker i18n" data-fr="Programme Pilote Écoles" data-en="School Pilot Program">Programme Pilote Écoles</span>
-          <h3 class="i18n" data-fr="Rejoignez les premiers établissements pilotes" data-en="Join our early pilot institutions">Rejoignez les premiers établissements pilotes</h3>
+          <span class="section-kicker i18n" data-fr="Opérations Bénin • Écoles Privées" data-en="Benin Operations • Private Schools">Opérations Bénin • Écoles Privées</span>
+          <h3 class="i18n" data-fr="Structurez l'encaissement et le suivi des frais de scolarité" data-en="Structure tuition collection and tracking for your private school">Structurez l'encaissement et le suivi des frais de scolarité</h3>
           <p class="i18n"
-            data-fr="Nous démarrons avec des écoles et universités pilotes au Bénin pour structurer leur recouvrement de scolarité et simplifier leur suivi administratif."
-            data-en="We partner with pilot schools and universities in Benin to streamline tuition collection and simplify administrative tracking.">
-            Nous démarrons avec des écoles et universités pilotes au Bénin pour structurer leur recouvrement de scolarité et simplifier leur suivi administratif.
+            data-fr="Conçu pour les écoles privées au Bénin : suivi clair par élève et par tranche, encaissement Mobile Money direct sur le compte de l'établissement et gestion optionnelle de vos bus scolaires avec SIRAT Pay."
+            data-en="Built for private schools in Benin: clear student and installment tracking, direct Mobile Money settlement into the school's account, and optional SIRAT Pay management for school buses.">
+            Conçu pour les écoles privées au Bénin : suivi clair par élève et par tranche, encaissement Mobile Money direct sur le compte de l'établissement et gestion optionnelle de vos bus scolaires avec SIRAT Pay.
           </p>
 
           <div class="pilot-pillars">
             <div class="pillar">
-              <strong class="i18n" data-fr="Suivi transparent" data-en="Transparent tracking">Suivi transparent</strong>
-              <span class="i18n" data-fr="Visibilité claire des tranches réglées et restantes pour parents et fondateurs." data-en="Clear visibility of paid and remaining installments for parents and founders.">Visibilité claire des tranches réglées et restantes pour parents et fondateurs.</span>
+              <strong class="i18n" data-fr="Zéro transit compte perso" data-en="Zero personal account transit">Zéro transit compte perso</strong>
+              <span class="i18n" data-fr="Les fonds réglés par Mobile Money arrivent directement sur le compte officiel de l'école." data-en="Mobile Money tuition payments settle directly in the school's official account.">Les fonds réglés par Mobile Money arrivent directement sur le compte officiel de l'école.</span>
             </div>
             <div class="pillar">
-              <strong class="i18n" data-fr="Espèces + Mobile Money" data-en="Cash + Mobile Money">Espèces + Mobile Money</strong>
-              <span class="i18n" data-fr="Historique unifié des tranches sans changer les habitudes des parents." data-en="Unified installment ledger supporting both mobile and cash.">Historique unifié des tranches sans changer les habitudes des parents.</span>
+              <strong class="i18n" data-fr="Mobile Money + Espèces" data-en="Mobile Money + Cash">Mobile Money + Espèces</strong>
+              <span class="i18n" data-fr="Le secrétariat enregistre les règlements espèces dans le même historique consolidé." data-en="Your bursar logs cash payments inside the same unified tuition ledger.">Le secrétariat enregistre les règlements espèces dans le même historique consolidé.</span>
             </div>
             <div class="pillar">
-              <strong class="i18n" data-fr="Accompagnement terrain" data-en="Field onboarding">Accompagnement terrain</strong>
-              <span class="i18n" data-fr="Paramétrage initial assuré avec votre équipe comptable à Cotonou." data-en="Initial setup guided alongside your accounting team in Cotonou.">Paramétrage initial assuré avec votre équipe comptable à Cotonou.</span>
+              <strong class="i18n" data-fr="Forfait 20 000 FCFA/mois" data-en="20,000 FCFA/month flat plan">Forfait 20 000 FCFA/mois</strong>
+              <span class="i18n" data-fr="Paramétrage accompagné avec votre équipe comptable au Bénin." data-en="Guided onboarding alongside your accounting team in Benin.">Paramétrage accompagné avec votre équipe comptable au Bénin.</span>
             </div>
           </div>
 
-          <a href="https://wa.me/2290190080593"
-             class="btn-wa btn-moss dynamic-wa"
-             data-cta-type="school"
-             data-msg-fr="Bonjour, je souhaite rejoindre le programme pilote EasyPay&amp;Tech School."
-             data-msg-en="Hello, I would like to join the EasyPay&amp;Tech School pilot program."
-             target="_blank"
-             rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-            <span class="i18n" data-fr="Rejoindre le pilote School" data-en="Join the School pilot">Rejoindre le pilote School</span>
-          </a>
+          <button type="button" class="btn-primary btn-moss" onclick="openQuoteModal('school')">
+            <span class="i18n" data-fr="Demander un devis Scolarité" data-en="Request a School Quote">Demander un devis Scolarité</span>
+          </button>
         </div>
-
-        <div class="testimonials-placeholder" id="school-testimonials" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- FAQ School -->
     <section class="section section-elevated">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">FAQ School</span>
-          <h2 class="i18n" data-fr="Questions fréquentes — Écoles" data-en="Frequently Asked Questions — Schools">Questions fréquentes — Écoles</h2>
+          <h2 class="i18n" data-fr="Questions fréquentes — Écoles privées" data-en="Frequently Asked Questions — Private Schools">Questions fréquentes — Écoles privées</h2>
         </div>
 
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Que couvre l'offre School à 20 000 FCFA / mois ?" data-en="What does the 20,000 FCFA / month School plan cover?">Que couvre l'offre School à 20 000 FCFA / mois ?</span>
+              <span class="i18n" data-fr="Les paiements passent-ils par un compte personnel ou intermédiaire ?" data-en="Do funds pass through any personal or intermediary account?">Les paiements passent-ils par un compte personnel ou intermédiaire ?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-a i18n"
-              data-fr="Le forfait inclut la gestion des échéanciers de scolarité, le suivi des paiements Mobile Money et espèces, les relances parents et la consolidation des reçus."
-              data-en="The plan includes tuition installment scheduling, Mobile Money &amp; cash tracking, parent reminders, and unified receipt tracking.">
-              Le forfait inclut la gestion des échéanciers de scolarité, le suivi des paiements Mobile Money et espèces, les relances parents et la consolidation des reçus.
+              data-fr="Non. L'encaissement est certifié sans transit par un compte personnel : les fonds Mobile Money vont directement sur le compte officiel de votre établissement."
+              data-en="No. Collections are certified with zero transit through personal accounts: Mobile Money funds go directly to your institution's official account.">
+              Non. L'encaissement est certifié sans transit par un compte personnel : les fonds Mobile Money vont directement sur le compte officiel de votre établissement.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Les paiements passent-ils par votre compte ?" data-en="Do tuition funds go through your account?">Les paiements passent-ils par votre compte ?</span>
+              <span class="i18n" data-fr="Peut-on combiner le suivi de scolarité avec SIRAT Pay pour nos bus ?" data-en="Can we combine tuition tracking with SIRAT Pay for school buses?">Peut-on combiner le suivi de scolarité avec SIRAT Pay pour nos bus ?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-a i18n"
-              data-fr="Non. Les paiements Mobile Money sont versés directement sur le compte officiel de l'établissement scolaire."
-              data-en="No. Mobile Money payments settle directly into the school's official bank or merchant account.">
-              Non. Les paiements Mobile Money sont versés directement sur le compte officiel de l'établissement scolaire.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Peut-on enregistrer les paiements en espèces ?" data-en="Can cash payments be recorded?">Peut-on enregistrer les paiements en espèces ?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a i18n"
-              data-fr="Oui, votre secrétariat enregistre chaque versement espèces pour maintenir un suivi global et transparent pour les parents."
-              data-en="Yes, your administrative desk logs every cash payment to keep a complete, transparent ledger for parents.">
-              Oui, votre secrétariat enregistre chaque versement espèces pour maintenir un suivi global et transparent pour les parents.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-q" onclick="toggleFaq(this)">
-              <span class="i18n" data-fr="Comment commander des cartes SIRAT Pay pour nos bus scolaires ?" data-en="How do we order SIRAT Pay cards for school buses?">Comment commander des cartes SIRAT Pay pour nos bus scolaires ?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a i18n"
-              data-fr="Transmettez simplement la liste des plaques d'immatriculation de vos bus : chaque carte est facturée à 2 500 FCFA (paiement unique) et délivrée en 14 jours ouvrables."
-              data-en="Simply share your school bus license plate numbers: each card is billed once at 2,500 FCFA and delivered within 14 business days.">
-              Transmettez simplement la liste des plaques d'immatriculation de vos bus : chaque carte est facturée à 2 500 FCFA (paiement unique) et délivrée en 14 jours ouvrables.
+              data-fr="Oui : chaque bus scolaire peut recevoir une carte SIRAT Pay (2 500 FCFA/carte, délivrée en 14 jours ouvrables) avec suivi péage réel + 100 FCFA/passage ou pack 20 passages à 8 000 FCFA."
+              data-en="Yes: each school bus can be equipped with a SIRAT Pay card (2,500 FCFA/card, delivered in 14 business days) at actual toll + 100 FCFA/passage or 20-passage pack at 8,000 FCFA.">
+              Oui : chaque bus scolaire peut recevoir une carte SIRAT Pay (2 500 FCFA/carte, délivrée en 14 jours ouvrables) avec suivi péage réel + 100 FCFA/passage ou pack 20 passages à 8 000 FCFA.
             </div>
           </div>
         </div>
@@ -1804,20 +2429,24 @@
   <!-- Final Conversion Band -->
   <section class="final-band">
     <div class="container">
-      <h2 class="i18n" data-fr="Activez votre suivi dès aujourd'hui" data-en="Activate your tracking today">Activez votre suivi dès aujourd'hui</h2>
+      <h2 class="i18n" data-fr="Activez votre solution au Bénin dès aujourd'hui" data-en="Activate your solution in Benin today">Activez votre solution au Bénin dès aujourd'hui</h2>
       <p class="i18n"
-        data-fr="Échangez directement sur WhatsApp avec notre équipe basée à Cotonou pour enregistrer vos véhicules ou votre établissement."
-        data-en="Message our Cotonou-based team directly on WhatsApp to onboard your vehicles or educational institution.">
-        Échangez directement sur WhatsApp avec notre équipe basée à Cotonou pour enregistrer vos véhicules ou votre établissement.
+        data-fr="Remplissez notre demande rapide en 6 champs ou écrivez directement sur WhatsApp à notre équipe opérationnelle à Cotonou."
+        data-en="Complete our quick 6-field request form or message our Cotonou operations team directly on WhatsApp.">
+        Remplissez notre demande rapide en 6 champs ou écrivez directement sur WhatsApp à notre équipe opérationnelle à Cotonou.
       </p>
-      <a href="https://wa.me/2290190080593"
-         class="btn-wa dynamic-wa"
-         data-cta-type="context"
-         target="_blank"
-         rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-        <span class="i18n" data-fr="Demander un test pilote" data-en="Request a pilot test">Demander un test pilote</span>
-      </a>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn-primary" onclick="openQuoteModal('sirat_ride')">
+          <span class="i18n" data-fr="Demander un devis / Activer" data-en="Request a Quote / Activate">Demander un devis / Activer</span>
+        </button>
+        <a href="https://wa.me/2290145014894"
+           class="btn-ghost-light dynamic-wa"
+           data-cta-type="context"
+           target="_blank"
+           rel="noopener noreferrer">
+          <span class="i18n" data-fr="Écrire sur WhatsApp" data-en="Message on WhatsApp">Écrire sur WhatsApp</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -1825,7 +2454,11 @@
   <footer class="site-footer">
     <div class="container">
       <div class="disclaimer-box">
-        <strong>Service d'accompagnement indépendant (EasyPay&amp;Tech Simplifié &bull; Accompagner &bull; Innover). Offre en phase pilote.</strong>
+        <strong class="i18n"
+          data-fr="Opérations actives au Bénin (écoles privées, SIRAT Pay &amp; gestion véhicule Ride). Renouvellements TVM, assurance et visite technique facilités via nos partenaires. Zone UEMOA / CEMAC : vision d'expansion."
+          data-en="Active operations in Benin (private schools, SIRAT Pay &amp; Ride vehicle management). TVM, insurance, and technical inspection facilitated via partners. UEMOA / CEMAC: expansion vision.">
+          Opérations actives au Bénin (écoles privées, SIRAT Pay &amp; gestion véhicule Ride). Renouvellements TVM, assurance et visite technique facilités via nos partenaires. Zone UEMOA / CEMAC : vision d'expansion.
+        </strong>
       </div>
 
       <div class="footer-grid">
@@ -1835,24 +2468,25 @@
             <span>EasyPay<span class="brand-amp">&amp;</span>Tech</span>
           </div>
           <p class="i18n"
-            data-fr="Gestion de véhicules Ride &amp; School, rappels d'échéances et activation/suivi des cartes SIRAT Pay au Bénin."
-            data-en="Ride &amp; School vehicle management, statutory deadline alerts, and SIRAT Pay card onboarding in Benin.">
-            Gestion de véhicules Ride &amp; School, rappels d'échéances et activation/suivi des cartes SIRAT Pay au Bénin.
+            data-fr="Encaissement et suivi des frais de scolarité pour les écoles privées et gestion véhicule EasyPay&amp;Tech Ride avec cartes SIRAT Pay au Bénin."
+            data-en="Tuition collection &amp; tracking for private schools and EasyPay&amp;Tech Ride vehicle management with SIRAT Pay cards in Benin.">
+            Encaissement et suivi des frais de scolarité pour les écoles privées et gestion véhicule EasyPay&amp;Tech Ride avec cartes SIRAT Pay au Bénin.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4 class="i18n" data-fr="Branches" data-en="Solutions">Branches</h4>
+          <h4 class="i18n" data-fr="Offres" data-en="Offers">Offres</h4>
           <ul>
-            <li><a href="#ride" onclick="switchTab('ride'); return false;">EasyPay&amp;Tech Ride — 2 000 FCFA</a></li>
-            <li><a href="#school" onclick="switchTab('school'); return false;">EasyPay&amp;Tech School — 20 000 FCFA</a></li>
+            <li><a href="#offres">SIRAT Pay — 2 500 FCFA / +100 F/passage</a></li>
+            <li><a href="#offres">EasyPay&amp;Tech Ride — 2 000 FCFA/mois</a></li>
+            <li><a href="#offres">EasyPay&amp;Tech School — 20 000 FCFA/mois</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="i18n" data-fr="Contact Terrain" data-en="Field Contact">Contact Terrain</h4>
+          <h4 class="i18n" data-fr="Contact Bénin" data-en="Benin Contact">Contact Bénin</h4>
           <ul>
-            <li><a href="https://wa.me/2290190080593" class="dynamic-wa" data-cta-type="context" target="_blank" rel="noopener noreferrer" id="footer-wa-link">WhatsApp : +229 01 90 08 05 93</a></li>
+            <li><a href="https://wa.me/2290145014894" class="dynamic-wa" data-cta-type="context" target="_blank" rel="noopener noreferrer" id="footer-wa-link">WhatsApp : +229 01 45 01 48 94</a></li>
             <li>Cotonou, Bénin</li>
           </ul>
         </div>
@@ -1861,49 +2495,190 @@
       <div class="footer-bottom">
         <span>&copy; 2026 EasyPay&amp;Tech. Cotonou, Bénin.</span>
         <div class="advisor-badge" id="advisor-badge">
-          <span class="i18n" data-fr="Votre conseiller dédié :" data-en="Your dedicated advisor:">Votre conseiller dédié :</span>
+          <span class="i18n" data-fr="Votre code apporteur :" data-en="Your partner code:">Votre code apporteur :</span>
           <strong id="advisor-name" style="margin-left: 4px;"></strong>
         </div>
       </div>
     </div>
   </footer>
 
+  <!-- =========================================================
+       IMPROVEMENT #5 : MODALE FORMULAIRE 6 CHAMPS + CARTE STYLISÉE À GAUCHE
+       ========================================================= -->
+  <div class="modal-overlay" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" onclick="closeQuoteModal()" aria-label="Fermer">×</button>
+
+      <!-- Left Stylized Summary Card -->
+      <aside class="modal-aside">
+        <div>
+          <div class="brand" style="color:var(--cream);margin-bottom:18px;">
+            <div class="brand-emblem">EP</div>
+            <span>EasyPay<span class="brand-amp">&amp;</span>Tech</span>
+          </div>
+          <h3 id="modal-title" class="i18n" data-fr="Activation &amp; Devis Rapide" data-en="Quick Activation &amp; Quote">Activation &amp; Devis Rapide</h3>
+          <p class="i18n"
+            data-fr="Démarrez au Bénin avec une tarification transparente et un suivi direct par notre équipe."
+            data-en="Get started in Benin with transparent pricing and direct support from our local team.">
+            Démarrez au Bénin avec une tarification transparente et un suivi direct par notre équipe.
+          </p>
+        </div>
+
+        <div class="aside-cards">
+          <div class="aside-stat">
+            <span class="i18n" data-fr="Carte SIRAT Pay (14 j. ouvrables)" data-en="SIRAT Pay card (14 bus. days)">Carte SIRAT Pay (14 j. ouvrables)</span>
+            <strong>2 500 FCFA</strong>
+          </div>
+          <div class="aside-stat">
+            <span class="i18n" data-fr="Péage réel + frais passage" data-en="Actual toll + fee">Péage réel + frais passage</span>
+            <strong>+100 F / passage</strong>
+          </div>
+          <div class="aside-stat">
+            <span class="i18n" data-fr="Pack 20 passages SIRAT Pay" data-en="SIRAT Pay 20-passage pack">Pack 20 passages SIRAT Pay</span>
+            <strong>8 000 FCFA</strong>
+          </div>
+          <div class="aside-stat">
+            <span class="i18n" data-fr="Abonnement Ride / véhicule" data-en="Ride subscription / vehicle">Abonnement Ride / véhicule</span>
+            <strong>2 000 F / mois</strong>
+          </div>
+          <div class="aside-stat">
+            <span class="i18n" data-fr="Suivi Scolarité / école privée" data-en="School Tuition / private school">Suivi Scolarité / école privée</span>
+            <strong>20 000 F / mois</strong>
+          </div>
+        </div>
+
+        <div class="aside-trust-pill">
+          <span>✓</span>
+          <span class="i18n" data-fr="Encaissement certifié sans transit personnel" data-en="Certified collection • Zero personal transit">Encaissement certifié sans transit personnel</span>
+        </div>
+      </aside>
+
+      <!-- Right 6-Field Form -->
+      <div class="modal-form-wrap">
+        <h4 class="i18n" data-fr="Vos informations en 6 champs" data-en="Your details in 6 fields">Vos informations en 6 champs</h4>
+        <p class="modal-form-sub i18n"
+          data-fr="Votre demande est pré-remplie et envoyée directement vers notre WhatsApp officiel (+229 01 45 01 48 94)."
+          data-en="Your request is formatted and routed straight to our official WhatsApp (+229 01 45 01 48 94).">
+          Votre demande est pré-remplie et envoyée directement vers notre WhatsApp officiel (+229 01 45 01 48 94).
+        </p>
+
+        <form id="lead-form" onsubmit="handleQuoteSubmit(event)">
+          <div class="form-grid">
+            <!-- Champ 1 -->
+            <div class="form-field full">
+              <label for="f-name" class="i18n" data-fr="1. Nom ou École / Véhicule *" data-en="1. Name or School / Vehicle *">1. Nom ou École / Véhicule *</label>
+              <input id="f-name" type="text" required
+                data-ph-fr="Ex: Complexe Scolaire Espoir / Flotte Bénin"
+                data-ph-en="e.g. Hope Private School / Benin Fleet"
+                placeholder="Ex: Complexe Scolaire Espoir / Flotte Bénin" />
+            </div>
+
+            <!-- Champ 2 -->
+            <div class="form-field">
+              <label for="f-phone" class="i18n" data-fr="2. Téléphone / WhatsApp *" data-en="2. Phone / WhatsApp *">2. Téléphone / WhatsApp *</label>
+              <input id="f-phone" type="tel" required
+                data-ph-fr="Ex: +229 01 97 00 00 00"
+                data-ph-en="e.g. +229 01 97 00 00 00"
+                placeholder="Ex: +229 01 97 00 00 00" />
+            </div>
+
+            <!-- Champ 3 -->
+            <div class="form-field">
+              <label for="f-need" class="i18n" data-fr="3. Besoin *" data-en="3. Need *">3. Besoin *</label>
+              <select id="f-need" required onchange="syncFleetOrSchoolPlaceholder()">
+                <option value="SIRAT Pay / Ride" class="i18n" data-fr="SIRAT Pay / Ride (Véhicule &amp; Péage)" data-en="SIRAT Pay / Ride (Vehicle &amp; Tolls)">SIRAT Pay / Ride (Véhicule &amp; Péage)</option>
+                <option value="Scolarité" class="i18n" data-fr="Scolarité (École privée)" data-en="School Tuition (Private school)">Scolarité (École privée)</option>
+                <option value="SIRAT Pay + Scolarité" class="i18n" data-fr="SIRAT Pay + Scolarité (Bus &amp; École)" data-en="SIRAT Pay + Tuition (Bus &amp; School)">SIRAT Pay + Scolarité (Bus &amp; École)</option>
+              </select>
+            </div>
+
+            <!-- Champ 4 -->
+            <div class="form-field">
+              <label for="f-zone" class="i18n" data-fr="4. Commune / Zone au Bénin *" data-en="4. Municipality / Zone in Benin *">4. Commune / Zone au Bénin *</label>
+              <input id="f-zone" type="text" list="benin-zones" required
+                data-ph-fr="Ex: Cotonou, Abomey-Calavi..."
+                data-ph-en="e.g. Cotonou, Abomey-Calavi..."
+                placeholder="Ex: Cotonou, Abomey-Calavi..." />
+              <datalist id="benin-zones">
+                <option value="Cotonou"></option>
+                <option value="Abomey-Calavi"></option>
+                <option value="Porto-Novo"></option>
+                <option value="Parakou"></option>
+                <option value="Ouidah"></option>
+                <option value="Bohicon"></option>
+                <option value="Malanville"></option>
+                <option value="Natitingou"></option>
+                <option value="Lokossa"></option>
+              </datalist>
+            </div>
+
+            <!-- Champ 5 -->
+            <div class="form-field">
+              <label for="f-volume" class="i18n" data-fr="5. Immatriculation ou Effectif *" data-en="5. Plate Number or Student Count *">5. Immatriculation ou Effectif *</label>
+              <input id="f-volume" type="text" required placeholder="Ex: BJ 1234 RB (ou 250 élèves)" />
+            </div>
+
+            <!-- Champ 6 -->
+            <div class="form-field full">
+              <label for="f-com" class="i18n" data-fr="6. Code apporteur (?com=)" data-en="6. Partner code (?com=)">6. Code apporteur (?com=)</label>
+              <input id="f-com" type="text"
+                data-ph-fr="Optionnel (ex: fad, maldo...)"
+                data-ph-en="Optional (e.g. fad, maldo...)"
+                placeholder="Optionnel (ex: fad, maldo...)" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" style="width:100%;">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
+              <span class="i18n" data-fr="Envoyer ma demande sur WhatsApp" data-en="Send my request on WhatsApp">Envoyer ma demande sur WhatsApp</span>
+            </button>
+            <div class="form-note i18n" data-fr="Sans engagement • Réponse directe par l'équipe Bénin" data-en="No lock-in • Direct reply from our Benin team">Sans engagement • Réponse directe par l'équipe Bénin</div>
+          </div>
+
+          <div class="form-success-box" id="form-success-box">
+            <strong class="i18n" data-fr="Demande prête !" data-en="Request ready!">Demande prête !</strong>
+            <span class="i18n" data-fr=" Si WhatsApp ne s'est pas ouvert automatiquement, cliquez ci-dessous :" data-en=" If WhatsApp did not open automatically, click below:"> Si WhatsApp ne s'est pas ouvert automatiquement, cliquez ci-dessous :</span>
+            <div style="margin-top:8px;">
+              <a id="form-wa-fallback" class="i18n" data-fr="Ouvrir WhatsApp →" data-en="Open WhatsApp →" href="https://wa.me/2290145014894" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;color:var(--clay);">Ouvrir WhatsApp →</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating WhatsApp FAB -->
-  <a href="https://wa.me/2290190080593"
+  <a href="https://wa.me/2290145014894"
      class="wa-fab dynamic-wa"
      data-cta-type="context"
      target="_blank"
      rel="noopener noreferrer"
      aria-label="Contacter EasyPay&Tech sur WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.983.565 1.77.859 2.796.859 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.746-5.768-5.746zm9.969 5.828c0 5.523-4.477 10-10 10-1.745 0-3.383-.448-4.81-1.233l-5.19 1.359 1.385-5.06c-.886-1.488-1.385-3.218-1.385-5.066 0-5.523 4.477-10 10-10s10 4.477 10 10z"/></svg>
-    <span class="fab-label i18n" data-fr="WhatsApp Pilote" data-en="WhatsApp Pilot">WhatsApp Pilote</span>
+    <span class="fab-label i18n" data-fr="WhatsApp Direct" data-en="Direct WhatsApp">WhatsApp Direct</span>
   </a>
 
   <script>
     // ==========================================
-    // AJOUTER UN COMMERCIAL ICI
-    // Format : 'code_url': { name: 'Nom Complet', phone: '229XXXXXXXX' }
-    // Le code_url est utilisable via ?com=code dans l'adresse du site
+    // CONFIGURATION WHATSAPP & CODE APPORTEUR (?com=)
     // ==========================================
+    const WHATSAPP_MAIN = '2290145014894';
+
     const COMMERCIAUX = {
       'fad': {
         name: 'Fad / Direction EasyPay&Tech',
-        phone: '2290190080593'
+        phone: WHATSAPP_MAIN
       },
       'maldo': {
         name: 'Maldo / EasyPay&Tech Direction',
         phone: '2290154931319'
       }
-      // Exemple :
-      // 'gnp_erivan_abdel': {
-      //   name: 'Erivan Abdel',
-      //   phone: '229XXXXXXXX'
-      // }
     };
 
     const DEFAULT_COMMERCIAL = {
       name: 'Direction EasyPay&Tech',
-      phone: '2290190080593',
+      phone: WHATSAPP_MAIN,
       code: null
     };
 
@@ -1911,13 +2686,13 @@
     let activeUniverse = 'ride';
     let currentLanguage = localStorage.getItem('ept_lang') || 'fr';
     let currentCommercial = { ...DEFAULT_COMMERCIAL };
+    let currentProtocolStep = 0;
 
     function sanitizeComCode(value) {
       if (typeof value !== 'string') return '';
       return value.trim().replace(/\s+/g, '_').replace(/[^\w.-]/g, '');
     }
 
-    // Lecture automatique de ?com= via URLSearchParams + persistance sessionStorage & localStorage
     function initCommercial() {
       const urlParam = new URLSearchParams(window.location.search).get('com');
       let activeCode = sanitizeComCode(urlParam);
@@ -1932,10 +2707,6 @@
           activeCode = sanitizeComCode(
             sessionStorage.getItem(COM_STORAGE_KEY) || localStorage.getItem(COM_STORAGE_KEY) || ''
           );
-          if (activeCode) {
-            sessionStorage.setItem(COM_STORAGE_KEY, activeCode);
-            localStorage.setItem(COM_STORAGE_KEY, activeCode);
-          }
         } catch (e) {}
       }
 
@@ -1948,7 +2719,6 @@
             code: activeCode
           };
         } else {
-          // Support universel pour tout code commercial dynamique (ex: ?com=gnp_erivan_abdel)
           currentCommercial = {
             name: activeCode,
             phone: DEFAULT_COMMERCIAL.phone,
@@ -1959,71 +2729,157 @@
         currentCommercial = { ...DEFAULT_COMMERCIAL };
       }
 
-      // Affichage discret dans le footer + mise à jour du lien téléphone footer
       const advisorBadge = document.getElementById('advisor-badge');
       const advisorName = document.getElementById('advisor-name');
       const footerWa = document.getElementById('footer-wa-link');
+      const comInput = document.getElementById('f-com');
 
       if (currentCommercial.code) {
         if (advisorName) advisorName.textContent = currentCommercial.name;
         if (advisorBadge) advisorBadge.style.display = 'inline-block';
+        if (comInput && !comInput.value) comInput.value = currentCommercial.code;
       } else if (advisorBadge) {
         advisorBadge.style.display = 'none';
       }
 
       if (footerWa) {
-        footerWa.textContent = `WhatsApp : +${currentCommercial.phone}`;
+        const p = currentCommercial.phone;
+        const formatted = p === '2290145014894' ? '+229 01 45 01 48 94' : `+${p}`;
+        footerWa.textContent = `WhatsApp : ${formatted}`;
       }
     }
 
     const WA_MESSAGES = {
       ride: {
-        fr: "Bonjour, je souhaite demander un test pilote EasyPay&Tech Ride (2 000 FCFA/mois + carte SIRAT Pay à 2 500 FCFA).",
-        en: "Hello, I would like to request an EasyPay&Tech Ride pilot test (2,000 FCFA/month + SIRAT Pay card at 2,500 FCFA)."
+        fr: "Bonjour, je souhaite activer EasyPay&Tech Ride (2 000 FCFA/mois/véhicule) et la carte SIRAT Pay (2 500 FCFA, péage réel + 100 FCFA/passage ou pack 20 passages à 8 000 FCFA).",
+        en: "Hello, I would like to activate EasyPay&Tech Ride (2,000 FCFA/month/vehicle) and the SIRAT Pay card (2,500 FCFA, actual toll + 100 FCFA/passage or 20-passage pack at 8,000 FCFA)."
       },
       school: {
-        fr: "Bonjour, je souhaite demander un test pilote EasyPay&Tech School — 20 000 FCFA/mois.",
-        en: "Hello, I would like to request an EasyPay&Tech School pilot test — 20,000 FCFA/month."
+        fr: "Bonjour, je souhaite demander un devis EasyPay&Tech School (encaissement & suivi des frais de scolarité sans transit personnel — 20 000 FCFA/mois).",
+        en: "Hello, I would like to request an EasyPay&Tech School quote (tuition collection & tracking without personal account transit — 20,000 FCFA/month)."
       }
     };
 
-    function getBaseMessageForLink(el) {
-      const ctaType = el.getAttribute('data-cta-type');
-      if (ctaType && ctaType !== 'context') {
-        const specificMsg = el.getAttribute('data-msg-' + currentLanguage);
-        if (specificMsg) return specificMsg;
-      }
-      return WA_MESSAGES[activeUniverse][currentLanguage];
-    }
-
     function syncSingleWhatsAppLink(el) {
-      let msg = getBaseMessageForLink(el);
+      let msg = WA_MESSAGES[activeUniverse][currentLanguage];
       if (currentCommercial.code) {
         const codeSuffix = currentLanguage === 'en'
-          ? ` | Code: ${currentCommercial.code}`
-          : ` | Code : ${currentCommercial.code}`;
+          ? ` | Partner code: ${currentCommercial.code}`
+          : ` | Code apporteur : ${currentCommercial.code}`;
         msg += codeSuffix;
       }
       el.href = `https://wa.me/${currentCommercial.phone}?text=${encodeURIComponent(msg)}`;
     }
 
-    // Ciblage des liens https://wa.me/... (Ride, School, SIRAT Pay et CTA contextuels)
     function updateWhatsAppLinks() {
-      document.querySelectorAll('a[href^="https://wa.me/"], a.dynamic-wa').forEach(syncSingleWhatsAppLink);
+      document.querySelectorAll('a.dynamic-wa').forEach(syncSingleWhatsAppLink);
     }
 
-    function bindWhatsAppClickSync() {
-      document.querySelectorAll('a[href^="https://wa.me/"], a.dynamic-wa').forEach((el) => {
-        const refreshHref = () => {
-          initCommercial();
-          syncSingleWhatsAppLink(el);
-        };
-        el.addEventListener('pointerdown', refreshHref);
-        el.addEventListener('click', refreshHref);
-        el.addEventListener('auxclick', refreshHref);
+    // ==========================================
+    // PROTOCOL STICKY STEPS DATA (FR / EN)
+    // ==========================================
+    const PROTOCOL_DATA = {
+      fr: [
+        {
+          badge: "ÉTAPE 01 / 03",
+          meta: "BÉNIN • PRISE EN MAIN",
+          title: "Enregistrement guidé en moins de 48h",
+          desc: "Transmettez vos plaques d'immatriculation (SIRAT Pay / Ride) ou la grille de scolarité de votre école privée au Bénin.",
+          bullets: [
+            "Carte SIRAT Pay : 2 500 FCFA (délivrance 14 jours ouvrables)",
+            "Paramétrage des classes, tranches et bus scolaires",
+            "Accompagnement terrain depuis Cotonou"
+          ],
+          progress: "33.33%"
+        },
+        {
+          badge: "ÉTAPE 02 / 03",
+          meta: "PAIEMENT DIRECT SÉCURISÉ",
+          title: "Zéro transit par un compte personnel",
+          desc: "Les frais scolaires arrivent directement sur le compte officiel de l'école. Pour la route, choisissez péage réel + 100 F/passage ou le pack 20 passages à 8 000 FCFA.",
+          bullets: [
+            "Mobile Money multi-opérateurs (MTN, Moov, Celtiis)",
+            "Enregistrement des espèces au secrétariat scolaire",
+            "Activation claire du solde ou du pack passages SIRAT Pay"
+          ],
+          progress: "66.66%"
+        },
+        {
+          badge: "ÉTAPE 03 / 03",
+          meta: "SUIVI & PARTENAIRES BÉNIN",
+          title: "Pilotage continu & tranquillité",
+          desc: "Recevez vos reçus certifiés, les relances parents automatisées et le suivi TVM, assurance et visite technique via nos partenaires.",
+          bullets: [
+            "Rappels WhatsApp avant chaque échéance véhicule",
+            "Reçus numériques et état des tranches à jour",
+            "Base solide au Bénin • Vision UEMOA / CEMAC"
+          ],
+          progress: "100%"
+        }
+      ],
+      en: [
+        {
+          badge: "STEP 01 / 03",
+          meta: "BENIN • ONBOARDING",
+          title: "Guided onboarding in under 48h",
+          desc: "Share your license plate numbers (SIRAT Pay / Ride) or your private school tuition schedule in Benin.",
+          bullets: [
+            "SIRAT Pay card: 2,500 FCFA (delivered in 14 business days)",
+            "Setup of classes, installments, and school buses",
+            "Direct local onboarding from Cotonou"
+          ],
+          progress: "33.33%"
+        },
+        {
+          badge: "STEP 02 / 03",
+          meta: "DIRECT SECURE PAYMENT",
+          title: "Zero transit through personal accounts",
+          desc: "School fees settle straight into the school's official account. For road transport, choose actual toll + 100 FCFA/passage or the 20-passage pack at 8,000 FCFA.",
+          bullets: [
+            "Multi-operator Mobile Money (MTN, Moov, Celtiis)",
+            "Administrative cash receipt logging for schools",
+            "Clear activation of SIRAT Pay balance or passage pack"
+          ],
+          progress: "66.66%"
+        },
+        {
+          badge: "STEP 03 / 03",
+          meta: "TRACKING & BENIN PARTNERS",
+          title: "Continuous tracking & compliance",
+          desc: "Receive certified receipts, automated parent reminders, and TVM, insurance, and technical inspection coordination via partners.",
+          bullets: [
+            "Proactive WhatsApp alerts before vehicle expirations",
+            "Up-to-date digital receipts and tuition ledger",
+            "Focused in Benin • UEMOA / CEMAC expansion vision"
+          ],
+          progress: "100%"
+        }
+      ]
+    };
+
+    function selectProtocolStep(index) {
+      currentProtocolStep = Math.max(0, Math.min(2, index));
+      const data = PROTOCOL_DATA[currentLanguage][currentProtocolStep];
+
+      document.querySelectorAll('.protocol-step-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === currentProtocolStep);
       });
+
+      document.getElementById('proto-badge').textContent = data.badge;
+      document.getElementById('proto-meta').textContent = data.meta;
+      document.getElementById('proto-title').textContent = data.title;
+      document.getElementById('proto-desc').textContent = data.desc;
+      document.getElementById('proto-progress').style.width = data.progress;
+
+      const bulletsEl = document.getElementById('proto-bullets');
+      bulletsEl.innerHTML = data.bullets
+        .map((txt) => `<li><span class="dot-ok"></span><span>${txt}</span></li>`)
+        .join('');
     }
 
+    // ==========================================
+    // LANGUAGE SWITCHER
+    // ==========================================
     function setLanguage(lang) {
       currentLanguage = lang === 'en' ? 'en' : 'fr';
       try {
@@ -2041,37 +2897,39 @@
         if (text) el.innerHTML = text;
       });
 
+      document.querySelectorAll('input[data-ph-fr]').forEach((el) => {
+        const ph = el.getAttribute('data-ph-' + currentLanguage);
+        if (ph) el.placeholder = ph;
+      });
+
+      selectProtocolStep(currentProtocolStep);
+      syncFleetOrSchoolPlaceholder();
       initCommercial();
       updateWhatsAppLinks();
     }
 
+    // ==========================================
+    // UNIVERSE TABS
+    // ==========================================
     function switchTab(universe) {
       activeUniverse = universe === 'school' ? 'school' : 'ride';
 
-      const currentQuery = window.location.search;
-      if (window.location.hash !== '#' + activeUniverse) {
-        history.replaceState(null, '', currentQuery + '#' + activeUniverse);
-      }
-
-      const isRide = activeUniverse === 'ride';
       const btnRide = document.getElementById('tab-btn-ride');
       const btnSchool = document.getElementById('tab-btn-school');
       const paneRide = document.getElementById('pane-ride');
       const paneSchool = document.getElementById('pane-school');
 
-      btnRide.classList.toggle('active', isRide);
-      btnRide.setAttribute('aria-selected', isRide ? 'true' : 'false');
-      btnSchool.classList.toggle('active', !isRide);
-      btnSchool.setAttribute('aria-selected', !isRide ? 'true' : 'false');
+      btnRide.classList.toggle('active', activeUniverse === 'ride');
+      btnRide.setAttribute('aria-selected', activeUniverse === 'ride' ? 'true' : 'false');
+      btnSchool.classList.toggle('active', activeUniverse === 'school');
+      btnSchool.setAttribute('aria-selected', activeUniverse === 'school' ? 'true' : 'false');
 
-      paneRide.classList.toggle('active', isRide);
-      paneSchool.classList.toggle('active', !isRide);
+      paneRide.classList.toggle('active', activeUniverse === 'ride');
+      paneSchool.classList.toggle('active', activeUniverse === 'school');
 
-      // Re-trigger visibility for newly displayed pane reveals
       paneRide.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       paneSchool.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
 
-      initCommercial();
       updateWhatsAppLinks();
     }
 
@@ -2079,17 +2937,155 @@
       btn.closest('.faq-item').classList.toggle('open');
     }
 
-    function handleInitialRoute() {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      switchTab(hash === 'school' ? 'school' : 'ride');
+    // ==========================================
+    // MODAL 6-FIELD FORM LOGIC
+    // ==========================================
+    function syncFleetOrSchoolPlaceholder() {
+      const needEl = document.getElementById('f-need');
+      const volEl = document.getElementById('f-volume');
+      if (!needEl || !volEl) return;
+
+      const isEn = currentLanguage === 'en';
+      if (needEl.value === 'Scolarité') {
+        volEl.placeholder = isEn ? 'e.g. 320 students / 2 buses' : 'Ex: 320 élèves (ou 2 bus scolaires)';
+      } else if (needEl.value === 'SIRAT Pay / Ride') {
+        volEl.placeholder = isEn ? 'e.g. BJ 1234 RB (3 vehicles)' : 'Ex: BJ 1234 RB (3 véhicules)';
+      } else {
+        volEl.placeholder = isEn ? 'e.g. 250 students + 2 school buses' : 'Ex: 250 élèves + 2 bus scolaires';
+      }
     }
 
-    // Scroll reveal + sticky header state
+    function openQuoteModal(preset) {
+      const modal = document.getElementById('quote-modal');
+      const needSelect = document.getElementById('f-need');
+      const comInput = document.getElementById('f-com');
+      const successBox = document.getElementById('form-success-box');
+
+      if (needSelect) {
+        if (preset === 'school') {
+          needSelect.value = 'Scolarité';
+        } else if (preset === 'both') {
+          needSelect.value = 'SIRAT Pay + Scolarité';
+        } else {
+          needSelect.value = 'SIRAT Pay / Ride';
+        }
+      }
+
+      initCommercial();
+      if (comInput && currentCommercial.code) {
+        comInput.value = currentCommercial.code;
+      }
+
+      if (successBox) successBox.classList.remove('visible');
+      syncFleetOrSchoolPlaceholder();
+
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+
+      setTimeout(() => {
+        const firstInput = document.getElementById('f-name');
+        if (firstInput) firstInput.focus();
+      }, 60);
+    }
+
+    function closeQuoteModal() {
+      const modal = document.getElementById('quote-modal');
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const need = document.getElementById('f-need').value;
+      const zone = document.getElementById('f-zone').value.trim();
+      const volume = document.getElementById('f-volume').value.trim();
+      const com = sanitizeComCode(document.getElementById('f-com').value);
+
+      let targetPhone = WHATSAPP_MAIN;
+      if (com) {
+        const norm = com.toLowerCase();
+        if (COMMERCIAUX[norm]) {
+          targetPhone = COMMERCIAUX[norm].phone;
+        }
+      } else if (currentCommercial.phone) {
+        targetPhone = currentCommercial.phone;
+      }
+
+      const isEn = currentLanguage === 'en';
+      const lines = isEn
+        ? [
+            "Hello EasyPay&Tech, new activation / quote request (Benin):",
+            `• Name / School / Vehicle: ${name}`,
+            `• Phone / WhatsApp: ${phone}`,
+            `• Need: ${need}`,
+            `• Municipality / Zone: ${zone}`,
+            `• Plate / Student Count: ${volume}`,
+            `• Partner code (?com=): ${com || 'None'}`
+          ]
+        : [
+            "Bonjour EasyPay&Tech, nouvelle demande d'activation / devis (Bénin) :",
+            `• Nom ou École / Véhicule : ${name}`,
+            `• Téléphone / WhatsApp : ${phone}`,
+            `• Besoin : ${need}`,
+            `• Commune / Zone au Bénin : ${zone}`,
+            `• Immatriculation ou Effectif : ${volume}`,
+            `• Code apporteur (?com=) : ${com || 'Aucun'}`
+          ];
+
+      const waUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const fallbackLink = document.getElementById('form-wa-fallback');
+      const successBox = document.getElementById('form-success-box');
+
+      if (fallbackLink) fallbackLink.href = waUrl;
+      if (successBox) successBox.classList.add('visible');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('quote-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'quote-modal') closeQuoteModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('quote-modal');
+        if (modal && modal.classList.contains('open')) closeQuoteModal();
+      }
+    });
+
+    // ==========================================
+    // STACKING CARDS FLUID SCROLL DEPTH & REVEAL
+    // ==========================================
     function initMotion() {
       const header = document.getElementById('site-header');
-      window.addEventListener('scroll', () => {
+      const stackCards = Array.from(document.querySelectorAll('.stack-card'));
+
+      const onScroll = () => {
         if (header) header.classList.toggle('scrolled', window.scrollY > 16);
-      }, { passive: true });
+
+        // Subtle tactile depth scaling for stacked cards on desktop
+        if (window.innerWidth > 960 && stackCards.length > 0) {
+          stackCards.forEach((card, idx) => {
+            const nextCard = stackCards[idx + 1];
+            if (!nextCard) {
+              card.style.transform = 'scale(1)';
+              return;
+            }
+            const cardRect = card.getBoundingClientRect();
+            const nextRect = nextCard.getBoundingClientRect();
+            const overlap = Math.max(0, (cardRect.bottom - nextRect.top) / cardRect.height);
+            const scale = Math.max(0.955, 1 - overlap * 0.035);
+            card.style.transform = `scale(${scale.toFixed(4)})`;
+          });
+        } else {
+          stackCards.forEach((card) => { card.style.transform = ''; });
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
 
       const reveals = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
@@ -2100,34 +3096,18 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
         reveals.forEach((el) => observer.observe(el));
       } else {
         reveals.forEach((el) => el.classList.add('is-visible'));
       }
     }
 
-    // Navigation clavier accessible entre onglets
-    document.addEventListener('keydown', (e) => {
-      if (e.target && e.target.classList.contains('tab-btn')) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const target = activeUniverse === 'ride' ? 'school' : 'ride';
-          switchTab(target);
-          document.getElementById('tab-btn-' + target).focus();
-        }
-      }
-    });
-
     window.addEventListener('DOMContentLoaded', () => {
       initCommercial();
       setLanguage(currentLanguage);
-      handleInitialRoute();
-      bindWhatsAppClickSync();
       initMotion();
     });
-
-    window.addEventListener('hashchange', handleInitialRoute);
   </script>
 </body>
 </html>
